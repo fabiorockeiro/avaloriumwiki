@@ -21,7 +21,7 @@ O menu lateral e o drawer mobile recebem as mesmas seções via `assets/js/wiki.
 | `assets/media/menu/outfits.gif` | Outfit & Mount Bônus | `outfit-mount-bonus.html` | Obtenha outfits e montarias no mapa global, quests, Store e Hunting Task Shop. Use !outfitbonus para investir em Cosmetic Mastery. |
 | `assets/media/items-wiki/portables/portable task book.gif` | Tasks | `tasks-system.html` | Bounty Tasks, baús por dificuldade, bônus do Bounty Talisman e Weekly Tasks para trocar pontos na Hunting Task Shop. |
 | `assets/media/menu/divergence-system.gif` | Divergence | `divergence-system.html` | Divergence: level 400, Hazard 3, bosses elementais, custos e recompensas por faixa. Tokens para o Seller e craft. |
-| `assets/media/menu/dark-totem-daily.gif` | Dark Totem Daily | `dark-totem-daily.html` | Boss diário das 20h no Teleport de Eventos, com loot, prêmio de maior dano e sorteio. |
+| `assets/media/menu/dark-totem-daily.gif` | Dark Totem Daily | `dark-totem-daily.html` | Boss diário das 20h: loot geral, Rewards de maior dano e sorteio, e Special Invasion Map. |
 | `assets/media/items-wiki/Consumables/more points wheel.gif` | Monster Hunter | `monster-hunter.html` | Evento de caça com criatura sorteada, ranking por abates e recompensas especiais. |
 | `assets/media/roulette-system/63110-roulette-token.gif` | Roulette | `roulette-system.html` | Roleta, Slot Machines, Roulette Token e recompensas da Season 1. |
 | `assets/media/reliquary/arcane-kube.png` | Reliquary | `reliquary-system.html` | Progressao com 81 niveis, itens, gold e Kron Cubes por faixa. |

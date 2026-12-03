@@ -1,6 +1,10 @@
 Captura da batalha e configurações de horário e recompensas fornecidas pelo responsável do Avalorium em 17/09/2026.
 Loot transcrito do arquivo Lua Dark Totem enviado na conversa. Chances base = chance / 1000, sem assumir multiplicadores. As duas entradas de Crystal Coin foram preservadas.
 
+## Atualização de 03/12/2026
+
+O responsável do Avalorium enviou uma nova lista `monster.loot` e as duas tabelas `Rewards[1]` e `Rewards[2]`. A página usa essas listas para substituir o loot e os prêmios anteriores. O GIF `special-invasion-map.gif` foi copiado sem alterações do arquivo fornecido pelo responsável. O ID 63884 aparece nas duas tabelas de prêmios extras com 6% em cada uma; ele não consta na lista `monster.loot` enviada.
+
 ## Ícones de itens
 
 GIFs copiados sem alterações. Fontes consultadas em 17/09/2026.

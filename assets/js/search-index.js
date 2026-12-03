@@ -58,9 +58,9 @@ window.AVALORIUM_SEARCH_INDEX =
     },
     {
         "title":  "Dark Totem Daily",
-        "description":  "Boss diário das 20h no Teleport de Eventos, com loot, prêmio de maior dano e sorteio.",
+        "description":  "Boss diário das 20h: loot geral, Rewards de maior dano e sorteio, e Special Invasion Map.",
         "category":  "Sistemas do Servidor",
-        "keywords":  "dark totem daily boss evento carlin thais darashia ankrahmun edron",
+        "keywords":  "dark totem daily boss evento loot geral rewards top damage sorteio special invasion map mapa summon boss 5 minutos carlin thais darashia ankrahmun edron",
         "url":  "dark-totem-daily.html",
         "image":  "assets/media/menu/dark-totem-daily.gif"
     },
