@@ -169,6 +169,14 @@ window.AVALORIUM_SEARCH_INDEX =
         "image": "assets/media/taints/goshnar-taint.gif"
     },
     {
+        "title": "Dreaven",
+        "description": "NPC Draeven: quebre equipamentos T1, compre um T1 específico com planos e evolua peças para T2.",
+        "category": "Server Info",
+        "keywords": "dreaven draeven essence extractor BIS T1 quebrar comprar plano plan of t1 weapon plan of t1 armor set evolved magician orb precious refined bar fallen usurpers azkalon forja T2 gold tokens",
+        "url": "draeven.html",
+        "image": "assets/media/menu/draeven.svg"
+    },
+    {
         "title":  "Comandos do Servidor",
         "description":  "Lista completa de comandos, organizada por categoria e função.",
         "category":  "Server Info",

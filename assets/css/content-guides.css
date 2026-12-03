@@ -54,4 +54,11 @@
 .taints-guide .taints-npc{margin:20px 0 28px;padding:12px;border:1px solid var(--guide-line);background:#09111d;max-width:550px;border-radius:8px}
 .taints-guide .taints-npc img{display:block;width:100%;height:auto;image-rendering:pixelated}
 .taints-guide .taints-npc figcaption{padding-top:9px;color:var(--guide-muted);font-size:12px}
+.draeven-guide>section{margin:28px 0;padding:22px;border:1px solid var(--guide-line);border-top:3px solid #d5aa53;background:var(--guide-panel);border-radius:10px}
+.draeven-guide>section h2{margin-top:0}
+.draeven-guide .card h3{margin-top:0}
+.draeven-guide .card ul{margin-bottom:0}
+.draeven-guide .draeven-room{max-width:900px;margin:24px 0;padding:10px;border:1px solid var(--guide-line);background:#09111d;border-radius:8px}
+.draeven-guide .draeven-room img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.draeven-guide .draeven-room figcaption{padding:9px 2px 2px;color:var(--guide-muted);font-size:12px}
 @media(max-width:700px){.content-guide .guide-hero img{float:none;display:block;margin:0 auto 15px;max-width:130px}.hc-guide>section:not(.hero){padding:16px}.hc-guide .creature-clip{float:none;width:100%;max-width:400px;margin:0 0 16px}.hc-guide .split{grid-template-columns:1fr}}
