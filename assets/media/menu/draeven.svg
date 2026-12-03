@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-  <title id="title">Martelo do Draeven</title>
-  <defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff0bb"/><stop offset="1" stop-color="#b68138"/></linearGradient></defs>
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="#102133" stroke="#ae8444" stroke-width="2"/>
-  <path d="M39 13 51 25 43 33 31 21z" fill="url(#metal)" stroke="#6a4827" stroke-width="2"/>
-  <path d="m36 27-20 20-3 7 7-3 20-20" fill="#774b2d" stroke="#d3a166" stroke-width="2"/>
-  <path d="m23 18 2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#72ddf1"/>
-</svg>

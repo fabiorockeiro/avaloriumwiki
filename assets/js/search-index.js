@@ -174,7 +174,7 @@ window.AVALORIUM_SEARCH_INDEX =
         "category": "Server Info",
         "keywords": "dreaven draeven essence extractor BIS T1 quebrar comprar plano plan of t1 weapon plan of t1 armor set evolved magician orb precious refined bar fallen usurpers azkalon forja T2 gold tokens",
         "url": "draeven.html",
-        "image": "assets/media/menu/draeven.svg"
+        "image": "assets/media/draeven/draeven-icon.png"
     },
     {
         "title":  "Comandos do Servidor",
