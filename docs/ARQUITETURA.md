@@ -1,49 +1,92 @@
-# Arquitetura e comportamento atual
+# Arquitetura
 
-## Estrutura global
+## Visão geral
 
-Todas as páginas compartilham: barra superior, busca, indicador de jogadores online, atalhos externos, menu lateral desktop, drawer mobile, conteúdo central e rodapé. O menu é injetado por JavaScript; ele não está escrito integralmente em cada HTML.
+```
+assets/js/data/pages.js ─┐
+src/config/*.mjs ────────┼─► scripts/build.mjs ─► blocos <!-- build:* --> em cada *.html
+src/templates/layout.mjs ┘                    ├─► assets/css/wiki.css  (de src/styles/*.css)
+                                              └─► assets/js/wiki.js    (de src/scripts/*.js)
+```
 
-## Componentes globais
+O GitHub Pages serve a raiz do repositório como está. O build roda localmente (`npm run build`
+ou `npm run dev`) e o resultado é commitado; a Action **Check** só confere se ele está em dia.
 
-| Componente | Função | Origem |
+## Fonte única de páginas: `assets/js/data/pages.js`
+
+Define `window.AVALORIUM_WIKI.sections`. Cada seção tem `id`, `title`, `icon`, `description`,
+`pages` e, opcionalmente, `overview` (página-índice da seção, como `hunts-custom.html`).
+
+É lido em dois momentos:
+
+- **No build** (`scripts/lib/wiki-data.mjs`): gera menu, drawer, breadcrumbs, anterior/próximo,
+  rodapé e as seções da home já no HTML, o que funciona sem JavaScript e ajuda o Google.
+- **No navegador**: alimenta a busca (`search.html`), a paleta Ctrl+K e a página 404.
+
+## Blocos gerados nos HTMLs
+
+| Marcador | Conteúdo | Gerado por |
 |---|---|---|
-| Topbar | Logo, busca, online e atalhos externos | HTML de cada página + `wiki.css` |
-| Menu lateral | Navegação desktop por seções expansíveis | Gerado por `wiki.js` |
-| Drawer mobile | Versão móvel do menu e atalhos | HTML + conteúdo gerado por `wiki.js` |
-| Busca | Consulta local sobre o índice estático | `search.html`, `static-search.js`, `search-index.js` |
-| Contador online | Exibe total de jogadores | `wiki.js` + `assets/data/online-count.json` |
-| Filtros de tabela | Oculta linhas conforme texto digitado | Atributos `data-filter-*` + `wiki.js` |
-| Lightbox | Amplia imagens de artigos | Atributo `data-image-lightbox` + `wiki.js` |
-| Carrossel | Slides com setas, dots e teclado | Atributos `data-carousel-*` + `wiki.js` |
-| Rodapé | Marca, copyright e redes sociais | HTML repetido nas páginas |
+| `build:head` | meta tags, canonical, Open Graph, favicon, fontes, CSS versionado | `head()` |
+| `build:header` | link "pular para o conteúdo", cabeçalho, menu, drawer, abertura de `.wiki-shell` | `header()` |
+| `build:breadcrumbs` | Início / Seção / Página | `breadcrumbs()` |
+| `build:footer` | anterior/próximo, rodapé, scripts globais versionados | `footer()` |
+| `build:home` | grade de sistemas e listas da home (só `index.html`) | `homeSections()` |
 
-## Atalhos externos globais
+Tudo fora desses blocos é conteúdo da página e o build não toca. O `?v=` dos arquivos é um hash
+do conteúdo: muda sozinho quando o arquivo muda, e o navegador nunca usa versão velha.
 
-| Nome do ícone/ação | Destino | Representação atual |
-|---|---|---|
-| Abrir menu | Drawer mobile | SVG inline: três linhas (hambúrguer) |
-| Buscar | `search.html?q=...` | SVG inline: lupa |
-| Download | Site do Avalorium / downloads | SVG inline: seta para baixo |
-| Discord | Servidor Discord | SVG inline: símbolo estilizado do Discord |
-| Instagram | Perfil do Instagram | SVG inline: câmera |
-| YouTube | Canal oficial do Avalorium OT | SVG inline: botão de reprodução |
-| WhatsApp | Grupo do WhatsApp | SVG inline: balão/telefone |
-| Donate | Página de doação | SVG inline: caixa/loja |
-| Fechar | Fecha drawer ou lightbox | SVG inline: X |
-| Anterior / próximo | Navegação em carrosséis | SVG inline: setas |
+## CSS (`src/styles/` → `assets/css/wiki.css`)
 
-## Dados e automação
+Os módulos são concatenados em ordem numérica:
 
-- `scripts/update-online-count.mjs` atualiza o JSON usado pelo contador online.
-- `assets/downloads/FabioRockeiroBOT.lua` é um download oferecido pela página de scripts.
-- Não há framework, bundler, banco de dados ou geração de páginas no estado atual.
-- Cabeçalho, menu-base e rodapé são parcialmente repetidos em cada HTML; isso aumenta o custo de manutenção e deve ser componentizado na nova versão.
+| Faixa | Conteúdo |
+|---|---|
+| `01–02` | tokens (cores, espaçamentos, chanfro) e base (tipografia, links, `code`) |
+| `10–19` | cabeçalho e menu, layout e breadcrumbs, hero, títulos, Fenrir, componentes, tabelas, rodapé |
+| `21–25` | responsivo, recursos de página (voltar ao topo, toasts, âncoras), paleta Ctrl+K, home |
+| `30` | `@layer legacy`: regras do tema antigo ainda usadas por páginas de conteúdo. Fica numa camada de prioridade baixa, então qualquer regra nova vence sem `!important` |
+| `42` | janela do changelog |
+| `50` | ajustes de consistência entre páginas antigas |
+| `60` | conteúdo: lista de comandos, busca, filtros, 404, transições entre páginas |
 
-## Pontos de atenção já visíveis
+Estilos exclusivos de uma página ficam em `assets/css/pages/<pagina>.css`, carregados só nela.
 
-- O menu e o índice de busca duplicam metadados; podem divergir.
-- Há páginas existentes fora do menu e da busca.
-- Há nomes de arquivo com espaços, acentos, apóstrofos e extensões duplicadas como `.gif.gif`; normalize durante a migração, mantendo um mapa de origem/destino.
-- Existem textos com sinais de mojibake (por exemplo, caracteres UTF-8 interpretados incorretamente). Padronize tudo em UTF-8.
-- Muitos SVGs de interface são repetidos inline em todos os HTMLs; consolide-os em um sistema de ícones/componentes.
+## JavaScript (`src/scripts/` → `assets/js/wiki.js`)
+
+Os módulos são concatenados dentro de uma única função (escopo compartilhado, nada vaza para
+`window` sem querer). O build injeta `ICON_DATA` (ícones de `src/config/icons.mjs`) e `THUMBS`.
+
+| Módulo | Responsabilidade |
+|---|---|
+| `00-core` | utilitários (`$`, `$$`, `icon`, `store`, `toast`), `allPages`, redirecionamentos antigos |
+| `10-header` | cabeçalho ao rolar, menus suspensos, drawer do celular |
+| `20-online-count` | contador de jogadores online (`assets/data/online-count.json`) |
+| `30-changelog` | janela de atualizações do Discord e o ponto de "não lido" |
+| `40-command-palette` | paleta Ctrl+K / "/", histórico de páginas vistas, `window.AvaloriumSearch` |
+| `50-page-ui` | progresso de leitura, voltar ao topo, índice ativo, âncoras de títulos, links externos |
+| `60-content-widgets` | filtros, lightbox, lista de comandos, seções recolhíveis, carrossel |
+| `70-home` | destaque da última atualização e contagem de guias na home |
+
+Scripts exclusivos de uma página ficam em `assets/js/pages/<pagina>.js`.
+
+`localStorage` usa sempre o prefixo `avalorium-` (via `store`).
+
+## Automação
+
+| Arquivo | O que faz |
+|---|---|
+| `.github/workflows/check.yml` | a cada push/PR: `build --check` e validação |
+| `.github/workflows/update-changelog.yml` | de hora em hora: lê o canal do Discord e grava `assets/data/changelog.json` |
+| `.github/workflows/update-online-count.yml` | a cada 5 min: grava `assets/data/online-count.json` |
+| `scripts/optimize-media.mjs` | WebP da marca e do fundo, miniaturas 128px em `assets/media/thumbs/` |
+| `scripts/serve.mjs` | servidor local com build automático e live reload |
+| `scripts/validate-wiki.mjs` | referências locais, páginas do `pages.js`, `<title>`, ids duplicados |
+
+## Compatibilidade
+
+- As URLs das páginas não mudaram (todas na raiz).
+- Páginas antigas que foram fundidas em outras redirecionam via `legacyRedirects`
+  (`src/config/site.mjs`).
+- As páginas de itens e colecionáveis (`ammo.html`, `mounts.html`, …) existem mas não estão no
+  `pages.js`. A validação lista quais são; para publicá-las, basta cadastrá-las.

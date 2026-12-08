@@ -1,0 +1,47 @@
+/* Media, tools and search ------------------------------------------------- */
+
+.spotlight-slider,
+.spawn-carousel,
+.media-frame {
+    border: 0;
+    border-radius: 0;
+    background: rgba(6, 10, 17, .78);
+    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+    box-shadow: inset 0 0 0 1px var(--line), var(--shadow);
+}
+
+.media-frame figcaption { border-color: var(--line); padding: 12px 16px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.image-zoom-badge,
+.image-lightbox-close { border-radius: 0; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+.image-lightbox-backdrop { backdrop-filter: blur(12px); background: rgba(1, 3, 7, .9); }
+.image-lightbox-panel img { border-radius: 0; border-color: var(--line-strong); }
+
+.tool-panel { padding: 24px; margin-bottom: 26px; }
+.tool-panel h2 { color: var(--text); font-size: 27px; }
+
+.search-results { gap: 2px; }
+.search-result { grid-template-columns: 64px minmax(0, 1fr); padding: 18px; min-height: 94px; }
+.search-result-icon { width: 54px; height: 54px; border: 0; border-radius: 0; background: rgba(67,217,255,.07); clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); }
+.search-result strong { color: var(--text); font-family: Cinzel, serif; }
+
+.empty-state { padding: 72px 28px; }
+.empty-state > span { border-radius: 0; transform: rotate(45deg); }
+.empty-state > span .ui-icon { transform: rotate(-45deg); }
+
+.article-nav {
+    gap: 1px;
+    margin-top: 56px;
+    border-color: var(--line);
+    padding-top: 22px;
+}
+
+.article-nav a {
+    position: relative;
+    border: 0;
+    border-radius: 0;
+    background: linear-gradient(135deg, rgba(21, 32, 51, .78), rgba(10, 15, 24, .8));
+    padding: 19px 22px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+.article-nav a:hover { background: linear-gradient(135deg, rgba(31, 49, 77, .9), rgba(13, 20, 33, .9)); }
+.article-nav strong { color: var(--gold-2); font-family: Cinzel, serif; }

@@ -1,0 +1,25 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'assets/data/**'
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # O build e a validação não têm dependências: não precisa de npm install.
+      - name: Build em dia e wiki íntegra
+        run: npm run check

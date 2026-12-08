@@ -1,1204 +1,1085 @@
+/* ARQUIVO GERADO por scripts/build.mjs a partir de src/scripts/. Não edite: altere os módulos e rode npm run build. */
 (function () {
-    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-    const legacyCategoryRedirects = {
-        'category-sistemas-do-servidor.html': 'index.html',
-        'category-guias-e-utilidades.html': 'comandos-do-servidor.html',
-        'category-scripts-zerobot.html': 'fabio-rockeiro-scripts.html',
-        'spell-badge-upgrade.html': 'character-upgrades.html',
-    };
+'use strict';
 
-    if (legacyCategoryRedirects[currentPath]) {
-        window.location.replace(legacyCategoryRedirects[currentPath]);
+const ICON_DATA = {"menu":{"type":"stroke","paths":"<path d=\"M4 6h16M4 12h16M4 18h10\"/>"},"search":{"type":"stroke","paths":"<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/>"},"close":{"type":"stroke","paths":"<path d=\"M18 6 6 18M6 6l12 12\"/>"},"chevronDown":{"type":"stroke","paths":"<path d=\"m6 9 6 6 6-6\"/>"},"chevronRight":{"type":"stroke","paths":"<path d=\"m9 6 6 6-6 6\"/>"},"chevronLeft":{"type":"stroke","paths":"<path d=\"m15 6-6 6 6 6\"/>"},"arrowRight":{"type":"stroke","paths":"<path d=\"M5 12h14\"/><path d=\"m13 6 6 6-6 6\"/>"},"arrowUp":{"type":"stroke","paths":"<path d=\"m18 15-6-6-6 6\"/>"},"external":{"type":"stroke","paths":"<path d=\"M14 4h6v6\"/><path d=\"M20 4 11 13\"/><path d=\"M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5\"/>"},"download":{"type":"stroke","paths":"<path d=\"M12 3v12\"/><path d=\"m7 10 5 5 5-5\"/><path d=\"M5 21h14\"/>"},"gem":{"type":"stroke","paths":"<path d=\"M6 3h12l4 6-10 12L2 9l4-6Z\"/><path d=\"M2 9h20M12 21 8 9l4-6 4 6-4 12\"/>"},"userPlus":{"type":"stroke","paths":"<circle cx=\"9\" cy=\"8\" r=\"4\"/><path d=\"M2 21a7 7 0 0 1 14 0\"/><path d=\"M19 8v6M16 11h6\"/>"},"systems":{"type":"stroke","paths":"<path d=\"M12 2v6M12 16v6M2 12h6M16 12h6\"/><path d=\"m5 5 4 4M15 15l4 4M19 5l-4 4M9 15l-4 4\"/>"},"info":{"type":"stroke","paths":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5M12 8h.01\"/>"},"hunt":{"type":"stroke","paths":"<path d=\"M14.5 17.5 3 6V3h3l11.5 11.5\"/><path d=\"m13 19 6-6M16 16l3 3M19 13l2-2\"/>"},"code":{"type":"stroke","paths":"<path d=\"m16 18 6-6-6-6\"/><path d=\"m8 6-6 6 6 6\"/><path d=\"m13 4-2 16\"/>"},"sparkle":{"type":"fill","paths":"<path d=\"M12 2c.6 4.6 2.9 7.2 8 8-5.1.8-7.4 3.4-8 8-.6-4.6-2.9-7.2-8-8 5.1-.8 7.4-3.4 8-8Z\"/><path d=\"M19 15c.3 2 1.1 3 3 3.5-1.9.5-2.7 1.5-3 3.5-.3-2-1.1-3-3-3.5 1.9-.5 2.7-1.5 3-3.5Z\" opacity=\".6\"/>"},"link":{"type":"stroke","paths":"<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"/><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>"},"list":{"type":"stroke","paths":"<path d=\"M9 6h11M9 12h11M9 18h11\"/><path d=\"M4 6h.01M4 12h.01M4 18h.01\"/>"},"clock":{"type":"stroke","paths":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>"},"history":{"type":"stroke","paths":"<path d=\"M3 12a9 9 0 1 0 3-6.7L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l3 2\"/>"},"hash":{"type":"stroke","paths":"<path d=\"M5 9h14M5 15h14M10 3 8 21M16 3l-2 18\"/>"},"file":{"type":"stroke","paths":"<path d=\"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Z\"/><path d=\"M14 3v5h5\"/>"},"enter":{"type":"stroke","paths":"<path d=\"M20 5v7a3 3 0 0 1-3 3H5\"/><path d=\"m9 11-4 4 4 4\"/>"},"copy":{"type":"stroke","paths":"<rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1\"/>"},"check":{"type":"stroke","paths":"<path d=\"m5 12 5 5L20 7\"/>"},"alert":{"type":"stroke","paths":"<path d=\"M12 3 2 20h20L12 3Z\"/><path d=\"M12 10v4M12 17h.01\"/>"},"lightbulb":{"type":"stroke","paths":"<path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z\"/>"},"discord":{"type":"fill","paths":"<path d=\"M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.37-.44.86-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.12l.37-.3a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.06 0a.07.07 0 0 1 .08.01l.37.3a.08.08 0 0 1 0 .12c-.6.35-1.22.65-1.88.9a.08.08 0 0 0-.04.1c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .04-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.94 2.42-2.16 2.42Z\"/>"},"instagram":{"type":"stroke","paths":"<rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"4.5\"/><circle cx=\"12\" cy=\"12\" r=\"3.4\"/><path d=\"M16.8 7.2h.01\"/>"},"youtube":{"type":"stroke","paths":"<path d=\"M21.6 7.2a2.9 2.9 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.8Z\"/><path d=\"m10 15 5-3-5-3v6Z\"/>"},"whatsapp":{"type":"stroke","paths":"<path d=\"M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2l-4.5 1.3Z\"/><path d=\"M9 8.5c.3 3.4 2.9 6.1 6.5 6.6l1-1.6-2-1-1 .9c-1.2-.5-2.1-1.4-2.6-2.6l.9-1-1-2L9 8.5Z\"/>"}};
+const THUMBS = {"sistema-de-craft.html":"assets/media/thumbs/sistema-de-craft.webp","dark-totem-daily.html":"assets/media/thumbs/dark-totem-daily.webp","hireling-enchanter.html":"assets/media/thumbs/hireling-enchanter.webp","castle-war.html":"assets/media/thumbs/castle-war.webp","cadeia.html":"assets/media/thumbs/cadeia.webp","draeven.html":"assets/media/thumbs/draeven.webp","hunts-custom.html":"assets/media/thumbs/hunts-custom.webp","sanctum-of-fire-ice.html":"assets/media/thumbs/sanctum-of-fire-ice.webp","new-elfs-firzen.html":"assets/media/thumbs/new-elfs-firzen.webp","pyramid-of-azhrkhal-three-asuras.html":"assets/media/thumbs/pyramid-of-azhrkhal-three-asuras.webp","void-corruption-depths-outer-void.html":"assets/media/thumbs/void-corruption-depths-outer-void.webp","void-corruption-depths-inner-netherbound.html":"assets/media/thumbs/void-corruption-depths-inner-netherbound.webp","the-fallen-usurpers.html":"assets/media/thumbs/the-fallen-usurpers.webp"};
+
+/* ---- src/scripts/00-core.js ---- */
+// Núcleo compartilhado por todos os módulos (executados em ordem, no mesmo escopo).
+// ICON_DATA e THUMBS são injetados pelo build.
+
+const WIKI = window.AVALORIUM_WIKI || { sections: [] };
+const currentPage = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const desktopQuery = window.matchMedia('(min-width: 1021px)');
+
+const legacyRedirects = {
+    'category-sistemas-do-servidor.html': 'index.html',
+    'category-guias-e-utilidades.html': 'comandos-do-servidor.html',
+    'category-scripts-zerobot.html': 'fabio-rockeiro-scripts.html',
+    'spell-badge-upgrade.html': 'character-upgrades.html',
+};
+
+if (legacyRedirects[currentPage]) {
+    window.location.replace(legacyRedirects[currentPage] + window.location.hash);
+    return;
+}
+
+document.documentElement.classList.add('js');
+document.body.classList.add(currentPage === 'index.html' ? 'page-home' : 'page-inner');
+if (currentPage === 'search.html') document.body.classList.add('page-search');
+
+const $ = (selector, scope = document) => scope.querySelector(selector);
+const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+
+function icon(name, className = 'ui-icon') {
+    const data = ICON_DATA[name];
+    if (!data) return '';
+    const paint = data.type === 'fill'
+        ? 'fill="currentColor"'
+        : 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+    return `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ${paint}>${data.paths}</svg>`;
+}
+
+function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function normalizeText(value) {
+    return String(value || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+
+const store = {
+    get(key, fallback = null) {
+        try {
+            const raw = localStorage.getItem(`avalorium-${key}`);
+            return raw === null ? fallback : JSON.parse(raw);
+        } catch {
+            return fallback;
+        }
+    },
+    set(key, value) {
+        try {
+            localStorage.setItem(`avalorium-${key}`, JSON.stringify(value));
+        } catch {
+            // Armazenamento bloqueado: a interface continua funcionando sem memória entre visitas.
+        }
+    },
+};
+
+/** Todas as páginas publicadas, com a seção de origem. */
+const allPages = WIKI.sections.flatMap((section) => {
+    const entries = section.overview ? [section.overview, ...section.pages] : section.pages;
+    return entries.map((page) => ({ ...page, section }));
+});
+const currentEntry = allPages.find((page) => page.url === currentPage);
+
+function thumbFor(page) {
+    return THUMBS[page.url] || page.image;
+}
+
+function scrollBehavior() {
+    return prefersReducedMotion.matches ? 'auto' : 'smooth';
+}
+
+/** Mensagem curta no canto da tela (ex.: "Link copiado"). */
+const toastRegion = document.createElement('div');
+toastRegion.className = 'toast-region';
+toastRegion.setAttribute('role', 'status');
+toastRegion.setAttribute('aria-live', 'polite');
+document.body.append(toastRegion);
+
+function toast(message, iconName = 'check') {
+    const item = document.createElement('div');
+    item.className = 'toast';
+    item.innerHTML = `${icon(iconName)}<span></span>`;
+    item.querySelector('span').textContent = message;
+    toastRegion.append(item);
+    window.setTimeout(() => item.classList.add('is-leaving'), 2400);
+    window.setTimeout(() => item.remove(), 2800);
+}
+
+/* ---- src/scripts/10-header.js ---- */
+// Cabeçalho: estado ao rolar, menus suspensos da navegação e drawer mobile.
+
+const siteHeader = $('[data-site-header]');
+
+function syncHeaderHeight() {
+    if (!siteHeader) return;
+    document.documentElement.style.setProperty('--header-h', `${Math.round(siteHeader.getBoundingClientRect().height)}px`);
+}
+
+/**
+ * Esconde o cabeçalho ao rolar para baixo e o traz de volta ao rolar para cima,
+ * liberando a altura da tela para o conteúdo (notebooks). Nunca esconde com algo aberto.
+ */
+function headerBusy() {
+    const root = document.documentElement;
+    return root.classList.contains('has-overlay')
+        || Boolean($('.nav-group.is-open'))
+        || Boolean(siteHeader?.querySelector(':focus-visible, input:focus'))
+        || $('#changelog-widget')?.hidden === false;
+}
+
+if (siteHeader) {
+    let ticking = false;
+    let lastY = window.scrollY;
+    const root = document.documentElement;
+    const updateScrolled = () => {
+        const y = window.scrollY;
+        siteHeader.classList.toggle('is-scrolled', y > 8);
+        const delta = y - lastY;
+        if (Math.abs(delta) > 6) {
+            const hide = delta > 0 && y > siteHeader.offsetHeight + 160 && !headerBusy();
+            root.classList.toggle('header-hidden', hide);
+            lastY = y;
+        }
+        if (y < 40) root.classList.remove('header-hidden');
+        ticking = false;
+    };
+    siteHeader.addEventListener('focusin', () => {
+        if (siteHeader.querySelector(':focus-visible')) root.classList.remove('header-hidden');
+    });
+    window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(updateScrolled);
+    }, { passive: true });
+    updateScrolled();
+    syncHeaderHeight();
+    new ResizeObserver(syncHeaderHeight).observe(siteHeader);
+}
+
+// Menus suspensos ----------------------------------------------------------------
+const navGroups = $$('[data-nav-group]');
+
+function closeNavGroups(except) {
+    navGroups.forEach((group) => {
+        if (group === except) return;
+        group.classList.remove('is-open');
+        $('.nav-trigger', group)?.setAttribute('aria-expanded', 'false');
+    });
+}
+
+navGroups.forEach((group) => {
+    const trigger = $('.nav-trigger', group);
+    let hoverTimer;
+
+    trigger?.addEventListener('click', () => {
+        const open = !group.classList.contains('is-open');
+        closeNavGroups(group);
+        group.classList.toggle('is-open', open);
+        trigger.setAttribute('aria-expanded', String(open));
+    });
+
+    // Abre ao passar o mouse com uma pequena tolerância, sem depender só de :hover.
+    group.addEventListener('pointerenter', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        window.clearTimeout(hoverTimer);
+        hoverTimer = window.setTimeout(() => {
+            closeNavGroups(group);
+            group.classList.add('is-open');
+            trigger?.setAttribute('aria-expanded', 'true');
+        }, 70);
+    });
+    group.addEventListener('pointerleave', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        window.clearTimeout(hoverTimer);
+        hoverTimer = window.setTimeout(() => {
+            group.classList.remove('is-open');
+            trigger?.setAttribute('aria-expanded', 'false');
+        }, 160);
+    });
+    group.addEventListener('focusout', (event) => {
+        if (!group.contains(event.relatedTarget)) {
+            group.classList.remove('is-open');
+            trigger?.setAttribute('aria-expanded', 'false');
+        }
+    });
+});
+
+document.addEventListener('click', (event) => {
+    if (!event.target.closest('[data-nav-group]')) closeNavGroups();
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const open = navGroups.find((group) => group.classList.contains('is-open'));
+    if (!open) return;
+    closeNavGroups();
+    $('.nav-trigger', open)?.focus();
+});
+
+// Drawer mobile -------------------------------------------------------------------
+const drawer = $('[data-drawer]');
+const drawerBackdrop = $('.drawer-backdrop');
+let drawerReturnFocus = null;
+
+function setDrawer(open) {
+    if (!drawer || !drawerBackdrop) return;
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    drawer.inert = !open;
+    drawerBackdrop.hidden = !open;
+    document.documentElement.classList.toggle('has-overlay', open);
+    $$('[data-drawer-open]').forEach((button) => button.setAttribute('aria-expanded', String(open)));
+    if (open) {
+        drawerReturnFocus = document.activeElement;
+        window.requestAnimationFrame(() => $('[data-drawer-close]', drawer)?.focus());
+        $('.drawer-links .is-current', drawer)?.scrollIntoView({ block: 'center' });
+    } else if (drawerReturnFocus) {
+        drawerReturnFocus.focus();
+        drawerReturnFocus = null;
+    }
+}
+
+$$('[data-drawer-open]').forEach((button) => button.addEventListener('click', () => setDrawer(true)));
+$$('[data-drawer-close]').forEach((button) => button.addEventListener('click', () => setDrawer(false)));
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && drawer?.classList.contains('is-open')) setDrawer(false);
+});
+desktopQuery.addEventListener('change', (event) => {
+    if (event.matches) setDrawer(false);
+});
+
+/* ---- src/scripts/20-online-count.js ---- */
+// Contador de jogadores online (JSON atualizado pela Action a cada 5 minutos, com cache local).
+
+const ONLINE_CACHE_TTL = 60 * 1000;
+const onlineTargets = () => $$('[data-online-count]');
+
+function renderOnlineCount(count, status) {
+    onlineTargets().forEach((target) => {
+        target.dataset.status = status;
+        const value = $('strong', target);
+        if (value) value.textContent = count === null ? '--' : new Intl.NumberFormat('pt-BR').format(count);
+        if (count !== null) target.title = `${count} jogadores online${status === 'cached' ? ' (atualizando…)' : ''}`;
+    });
+    document.dispatchEvent(new CustomEvent('avalorium:online', { detail: { count, status } }));
+}
+
+function parseOnlineCountFromHtml(html) {
+    const match = html.match(/Players\s+Online:\s*(\d+)\s+Players\s+Online/i) || html.match(/(\d+)\s+Players\s+Online/i);
+    const count = match ? Number(match[1]) : NaN;
+    return Number.isFinite(count) ? count : null;
+}
+
+async function fetchOnlineCount() {
+    try {
+        const version = Math.floor(Date.now() / ONLINE_CACHE_TTL);
+        const response = await fetch(`assets/data/online-count.json?v=${version}`, { cache: 'no-store' });
+        if (response.ok) {
+            const data = await response.json();
+            if (Number.isFinite(data.online)) return data.online;
+        }
+    } catch {
+        // Sem o JSON gerado, tenta a página pública do servidor.
+    }
+    const response = await fetch('https://avaloriumot.com/index.php/online', { cache: 'no-store' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const count = parseOnlineCountFromHtml(await response.text());
+    if (count === null) throw new Error('Contagem não encontrada');
+    return count;
+}
+
+async function refreshOnlineCount() {
+    if (!onlineTargets().length) return;
+    const cached = store.get('online-count');
+    const fresh = cached && Number.isFinite(cached.count) && Date.now() - cached.time < ONLINE_CACHE_TTL;
+    renderOnlineCount(fresh ? cached.count : null, fresh ? 'cached' : 'loading');
+    try {
+        const count = await fetchOnlineCount();
+        renderOnlineCount(count, 'live');
+        store.set('online-count', { count, time: Date.now() });
+    } catch {
+        renderOnlineCount(fresh ? cached.count : null, fresh ? 'cached' : 'offline');
+    }
+}
+
+refreshOnlineCount();
+
+/* ---- src/scripts/30-changelog.js ---- */
+// Janela de atualizações sincronizada com o canal #atualizações do Discord.
+// Não abre sozinha: quando há publicação ainda não vista, os botões mostram um indicador.
+
+const CHANGELOG_CHANNEL = 'https://discord.com/channels/1379133420395036712/1494025735122452630';
+const changelog = document.createElement('aside');
+changelog.id = 'changelog-widget';
+changelog.className = 'changelog-widget';
+changelog.hidden = true;
+changelog.setAttribute('aria-label', 'Atualizações do Avalorium');
+changelog.innerHTML = `
+    <div class="changelog-widget-header">
+        <span class="changelog-widget-mark" aria-hidden="true">${icon('sparkle')}</span>
+        <div class="changelog-widget-heading">
+            <strong>Atualizações</strong>
+            <small>Direto do canal #atualizações</small>
+        </div>
+        <button class="changelog-widget-toggle" type="button" aria-label="Fechar atualizações">${icon('close')}</button>
+    </div>
+    <div class="changelog-widget-body" id="changelog-widget-body">
+        <div class="changelog-widget-list" aria-live="polite"><p class="changelog-widget-status">Carregando atualizações…</p></div>
+        <a class="changelog-widget-discord" href="${CHANGELOG_CHANNEL}" target="_blank" rel="noopener noreferrer">Abrir canal no Discord ${icon('external')}</a>
+    </div>
+`;
+document.body.append(changelog);
+
+const changelogList = $('.changelog-widget-list', changelog);
+const changelogDiscord = $('.changelog-widget-discord', changelog);
+const changelogTriggers = () => $$('[data-changelog-open]');
+let changelogLatestId = null;
+let changelogReturnFocus = null;
+
+function positionChangelog() {
+    if (changelog.hidden || !siteHeader) return;
+    const top = Math.ceil(siteHeader.getBoundingClientRect().bottom + 8);
+    changelog.style.top = `${top}px`;
+    changelog.style.maxHeight = `${Math.max(180, window.innerHeight - top - 12)}px`;
+    const trigger = desktopQuery.matches ? $('.nav-changelog') : null;
+    if (trigger) {
+        changelog.style.right = `${Math.max(12, window.innerWidth - trigger.getBoundingClientRect().right)}px`;
+    } else {
+        changelog.style.removeProperty('right');
+    }
+}
+
+function markChangelogSeen() {
+    if (!changelogLatestId) return;
+    store.set('changelog-seen', changelogLatestId);
+    $$('.unread-dot').forEach((dot) => { dot.hidden = true; });
+}
+
+function setChangelogOpen(open) {
+    changelog.hidden = !open;
+    changelogTriggers().forEach((button) => {
+        button.classList.toggle('is-active', open);
+        button.setAttribute('aria-expanded', String(open));
+    });
+    if (open) {
+        changelogReturnFocus = document.activeElement;
+        positionChangelog();
+        markChangelogSeen();
+        $('.changelog-widget-toggle', changelog).focus({ preventScroll: true });
+    } else if (changelogReturnFocus && changelog.contains(document.activeElement)) {
+        changelogReturnFocus.focus();
+    }
+}
+
+document.addEventListener('click', (event) => {
+    if (event.target.closest('[data-changelog-open]')) {
+        setChangelogOpen(changelog.hidden);
+        return;
+    }
+    if (!changelog.hidden && !changelog.contains(event.target)) setChangelogOpen(false);
+});
+$('.changelog-widget-toggle', changelog).addEventListener('click', () => setChangelogOpen(false));
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !changelog.hidden) setChangelogOpen(false);
+});
+window.addEventListener('resize', positionChangelog);
+
+function showChangelogStatus(message) {
+    const status = document.createElement('p');
+    status.className = 'changelog-widget-status';
+    status.textContent = message;
+    changelogList.replaceChildren(status);
+}
+
+async function fetchChangelog() {
+    const sources = [
+        new URL('assets/data/changelog.json', document.baseURI).href,
+        'https://fabiorockeiro.github.io/avaloriumwiki/assets/data/changelog.json',
+    ];
+    let lastError;
+    for (const source of new Set(sources)) {
+        try {
+            const response = await fetch(source, { cache: 'no-cache' });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const data = await response.json();
+            if (!Array.isArray(data.messages)) throw new Error('Changelog inválido');
+            return data;
+        } catch (error) {
+            lastError = error;
+        }
+    }
+    throw lastError;
+}
+
+async function loadChangelog() {
+    try {
+        const data = await fetchChangelog();
+        if (!data.messages.length) {
+            showChangelogStatus('As atualizações ainda não foram sincronizadas. Veja o canal no Discord.');
+            return;
+        }
+
+        const channelUrl = /^https:\/\/discord\.com\/channels\/\d+\/\d+$/.test(data.channelUrl || '') ? data.channelUrl : null;
+        if (channelUrl) changelogDiscord.href = channelUrl;
+
+        changelogLatestId = data.messages[0].id;
+        const unread = store.get('changelog-seen') !== changelogLatestId;
+        $$('.unread-dot').forEach((dot) => { dot.hidden = !unread; });
+        document.dispatchEvent(new CustomEvent('avalorium:changelog', { detail: { latest: data.messages[0], unread } }));
+
+        const renderer = window.AvaloriumDiscordChangelog;
+        if (!renderer) throw new Error('Renderizador do changelog indisponível');
+        const groups = renderer.groupByDate(data.messages.slice(0, 12));
+        const picker = document.createElement('div');
+        picker.className = 'changelog-widget-date-picker';
+        picker.innerHTML = '<label for="changelog-date-select">Publicações de</label><select id="changelog-date-select"></select>';
+        const select = $('select', picker);
+        groups.forEach((group) => {
+            const option = document.createElement('option');
+            option.value = group.key;
+            option.textContent = `${group.label} · ${group.messages.length} ${group.messages.length === 1 ? 'publicação' : 'publicações'}`;
+            select.append(option);
+        });
+        changelogList.before(picker);
+        const showDate = () => {
+            const selected = groups.find((group) => group.key === select.value) || groups[0];
+            changelogList.replaceChildren(...selected.messages.map((message) => renderer.renderEntry(message, channelUrl)));
+            changelogList.scrollTop = 0;
+        };
+        select.addEventListener('change', showDate);
+        showDate();
+    } catch {
+        showChangelogStatus('Não foi possível carregar as atualizações. Veja as novidades no canal do Discord.');
+    }
+}
+
+loadChangelog();
+
+/* ---- src/scripts/40-command-palette.js ---- */
+// Busca instantânea (Ctrl+K ou /): páginas da wiki, seções da página atual e páginas recentes.
+
+const RECENT_LIMIT = 5;
+
+if (currentEntry) {
+    const recent = store.get('recent', []).filter((url) => url !== currentEntry.url);
+    store.set('recent', [currentEntry.url, ...recent].slice(0, RECENT_LIMIT));
+}
+
+const palette = document.createElement('div');
+palette.className = 'palette';
+palette.hidden = true;
+palette.innerHTML = `
+    <div class="palette-backdrop" data-palette-close></div>
+    <div class="palette-panel" role="dialog" aria-modal="true" aria-label="Buscar na wiki">
+        <div class="palette-input-row">
+            ${icon('search')}
+            <input class="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-results" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Buscar sistemas, hunts, itens ou comandos…">
+            <button class="palette-close" type="button" data-palette-close aria-label="Fechar busca"><kbd>Esc</kbd></button>
+        </div>
+        <div class="palette-results" id="palette-results" role="listbox" aria-label="Resultados"></div>
+        <footer class="palette-foot">
+            <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+            <span><kbd>↵</kbd> abrir</span>
+            <span><kbd>Ctrl</kbd><kbd>↵</kbd> nova aba</span>
+            <a class="palette-all" href="search.html">Ver todos os resultados ${icon('arrowRight')}</a>
+        </footer>
+    </div>
+`;
+document.body.append(palette);
+
+const paletteInput = $('.palette-input', palette);
+const paletteResults = $('.palette-results', palette);
+const paletteAll = $('.palette-all', palette);
+let paletteItems = [];
+let paletteActive = 0;
+let paletteReturnFocus = null;
+
+/** Seções da página atual (títulos com âncora) para pular direto ao conteúdo. */
+function pageSections() {
+    const main = $('#conteudo');
+    if (!main) return [];
+    return $$('h2, h3', main)
+        .map((heading) => {
+            const target = heading.id ? heading : heading.closest('[id]');
+            if (!target || target === main || !target.id) return null;
+            return { title: heading.textContent.replace(/\s+/g, ' ').trim(), hash: `#${target.id}`, level: heading.tagName };
+        })
+        .filter((item, index, list) => item && item.title && list.findIndex((other) => other?.hash === item.hash) === index);
+}
+
+function scorePage(page, tokens) {
+    const title = normalizeText(page.title);
+    const fields = {
+        keywords: normalizeText(page.keywords),
+        description: normalizeText(page.description),
+        meta: normalizeText(`${page.meta || ''} ${page.section.title}`),
+    };
+    let score = 0;
+    for (const token of tokens) {
+        if (title.startsWith(token)) score += 40;
+        else if (title.split(/[^a-z0-9]+/).some((word) => word.startsWith(token))) score += 28;
+        else if (title.includes(token)) score += 20;
+        else if (fields.keywords.includes(token)) score += 9;
+        else if (fields.description.includes(token)) score += 6;
+        else if (fields.meta.includes(token)) score += 4;
+        else return 0;
+    }
+    return score;
+}
+
+/** Busca usada pela paleta e pela página search.html (window.AvaloriumSearch). */
+function searchPages(query, limit = Infinity) {
+    const tokens = normalizeText(query).split(/\s+/).filter(Boolean);
+    if (!tokens.length) return { tokens, results: [] };
+    const results = allPages
+        .map((page, order) => ({ page, order, score: scorePage(page, tokens) }))
+        .filter((result) => result.score > 0)
+        .sort((a, b) => b.score - a.score || a.order - b.order)
+        .slice(0, limit)
+        .map((result) => result.page);
+    return { tokens, results };
+}
+
+function highlight(text, tokens) {
+    const safe = escapeHtml(text);
+    if (!tokens.length) return safe;
+    const plain = normalizeText(text);
+    const ranges = [];
+    tokens.forEach((token) => {
+        let from = 0;
+        while (token && (from = plain.indexOf(token, from)) !== -1) {
+            ranges.push([from, from + token.length]);
+            from += token.length;
+        }
+    });
+    if (!ranges.length || safe.length !== text.length) return safe;
+    ranges.sort((a, b) => a[0] - b[0]);
+    let output = '';
+    let cursor = 0;
+    for (const [start, end] of ranges) {
+        if (start < cursor) continue;
+        output += safe.slice(cursor, start) + `<mark>${safe.slice(start, end)}</mark>`;
+        cursor = end;
+    }
+    return output + safe.slice(cursor);
+}
+
+function pageOption(page, tokens) {
+    return {
+        href: page.url,
+        html: `<img src="${escapeHtml(thumbFor(page))}" alt="" width="36" height="36" loading="lazy">
+            <span class="palette-option-copy"><strong>${highlight(page.title, tokens)}</strong><small>${escapeHtml(page.meta || page.description)}</small></span>
+            <span class="palette-option-tag">${escapeHtml(page.section.title)}</span>`,
+    };
+}
+
+function renderPalette() {
+    const query = paletteInput.value.trim();
+    const tokens = normalizeText(query).split(/\s+/).filter(Boolean);
+    const groups = [];
+
+    if (tokens.length) {
+        const sections = pageSections()
+            .filter((section) => tokens.every((token) => normalizeText(section.title).includes(token)))
+            .slice(0, 4)
+            .map((section) => ({
+                href: section.hash,
+                html: `<span class="palette-option-icon">${icon('hash')}</span><span class="palette-option-copy"><strong>${highlight(section.title, tokens)}</strong><small>Seção desta página</small></span>`,
+            }));
+        if (sections.length) groups.push({ label: 'Nesta página', items: sections });
+
+        const pages = searchPages(query, 8).results.map((page) => pageOption(page, tokens));
+        if (pages.length) groups.push({ label: 'Páginas', items: pages });
+    } else {
+        const recent = store.get('recent', [])
+            .map((url) => allPages.find((page) => page.url === url))
+            .filter((page) => page && page.url !== currentPage)
+            .slice(0, 4);
+        if (recent.length) groups.push({ label: 'Vistos recentemente', items: recent.map((page) => pageOption(page, [])) });
+        const suggestions = allPages.filter((page) => !recent.includes(page) && page.url !== currentPage).slice(0, 6);
+        groups.push({ label: 'Sugestões', items: suggestions.map((page) => pageOption(page, [])) });
+    }
+
+    paletteAll.href = query ? `search.html?q=${encodeURIComponent(query)}` : 'search.html';
+    paletteItems = groups.flatMap((group) => group.items);
+    paletteActive = 0;
+
+    if (!paletteItems.length) {
+        paletteResults.innerHTML = `<div class="palette-empty">${icon('search')}<strong>Nada encontrado para “${escapeHtml(query)}”</strong><p>Tente o nome de um sistema, boss, item ou comando, como “divergence” ou “stamina”.</p></div>`;
+        paletteInput.removeAttribute('aria-activedescendant');
         return;
     }
 
-    document.body.classList.add(currentPath === 'index.html' ? 'page-home' : 'page-inner');
-    if (currentPath.startsWith('category-')) {
-        document.body.classList.add('page-category');
+    let index = 0;
+    paletteResults.innerHTML = groups.map((group) => `
+        <div class="palette-group" role="group" aria-label="${escapeHtml(group.label)}">
+            <p class="palette-group-label" aria-hidden="true">${escapeHtml(group.label)}</p>
+            ${group.items.map((item) => {
+        const id = `palette-option-${index}`;
+        const html = `<a class="palette-option" id="${id}" role="option" href="${escapeHtml(item.href)}" data-index="${index}" tabindex="-1">${item.html}</a>`;
+        index += 1;
+        return html;
+    }).join('')}
+        </div>`).join('');
+    setPaletteActive(0);
+}
+
+function setPaletteActive(index) {
+    const options = $$('.palette-option', paletteResults);
+    if (!options.length) return;
+    paletteActive = (index + options.length) % options.length;
+    options.forEach((option, optionIndex) => option.setAttribute('aria-selected', String(optionIndex === paletteActive)));
+    const active = options[paletteActive];
+    paletteInput.setAttribute('aria-activedescendant', active.id);
+    active.scrollIntoView({ block: 'nearest' });
+}
+
+function openPalette(initialQuery = '') {
+    if (!palette.hidden) return;
+    paletteReturnFocus = document.activeElement;
+    palette.hidden = false;
+    document.documentElement.classList.add('has-overlay');
+    paletteInput.value = initialQuery;
+    renderPalette();
+    window.requestAnimationFrame(() => {
+        palette.classList.add('is-open');
+        paletteInput.focus();
+        paletteInput.setSelectionRange(paletteInput.value.length, paletteInput.value.length);
+    });
+}
+
+function closePalette() {
+    if (palette.hidden) return;
+    palette.classList.remove('is-open');
+    palette.hidden = true;
+    document.documentElement.classList.remove('has-overlay');
+    if (paletteReturnFocus?.matches?.('[data-palette-trigger]')) paletteReturnFocus.blur();
+    else paletteReturnFocus?.focus?.();
+}
+
+function followOption(option, newTab) {
+    if (!option) return;
+    const href = option.getAttribute('href');
+    if (href.startsWith('#')) {
+        closePalette();
+        const target = document.getElementById(href.slice(1));
+        target?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+        history.replaceState(null, '', href);
+        return;
     }
-    if (currentPath === 'search.html') document.body.classList.add('page-search');
+    if (newTab) window.open(href, '_blank', 'noopener');
+    else window.location.href = href;
+}
 
-    const changelog = document.createElement('aside');
-    changelog.id = 'changelog-widget';
-    changelog.className = 'changelog-widget';
-    changelog.setAttribute('aria-label', 'Atualizações do Avalorium');
-    changelog.innerHTML = `
-        <div class="changelog-widget-header">
-            <span class="changelog-widget-mark" aria-hidden="true">✦</span>
-            <div class="changelog-widget-heading">
-                <strong>Atualizações</strong>
-                <small>Changelog do Discord</small>
-            </div>
-            <button class="changelog-widget-toggle" type="button" aria-label="Minimizar atualizações" title="Minimizar atualizações">−</button>
-        </div>
-        <div class="changelog-widget-body" id="changelog-widget-body">
-            <div class="changelog-widget-list" aria-live="polite"><p class="changelog-widget-status">Carregando atualizações…</p></div>
-            <a class="changelog-widget-discord" href="https://discord.com/channels/1379133420395036712/1494025735122452630" target="_blank" rel="noopener noreferrer">Abrir canal no Discord <span aria-hidden="true">↗</span></a>
-        </div>
-    `;
-    document.body.appendChild(changelog);
-
-    const changelogToggle = changelog.querySelector('.changelog-widget-toggle');
-    const changelogList = changelog.querySelector('.changelog-widget-list');
-    const changelogDiscord = changelog.querySelector('.changelog-widget-discord');
-    let changelogMinimized = false;
-    try {
-        changelogMinimized = localStorage.getItem('avalorium-changelog-minimized') === 'true';
-    } catch {
-        // A janela continua utilizável quando o armazenamento do navegador está bloqueado.
+paletteInput.addEventListener('input', renderPalette);
+paletteInput.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        setPaletteActive(paletteActive + (event.key === 'ArrowDown' ? 1 : -1));
+    } else if (event.key === 'Enter') {
+        event.preventDefault();
+        const option = $(`.palette-option[data-index="${paletteActive}"]`, paletteResults);
+        if (option) followOption(option, event.ctrlKey || event.metaKey);
+        else if (paletteInput.value.trim()) window.location.href = paletteAll.href;
+    } else if (event.key === 'Tab') {
+        event.preventDefault();
+        setPaletteActive(paletteActive + (event.shiftKey ? -1 : 1));
     }
+});
+paletteResults.addEventListener('pointermove', (event) => {
+    const option = event.target.closest('.palette-option');
+    if (option && Number(option.dataset.index) !== paletteActive) setPaletteActive(Number(option.dataset.index));
+});
+paletteResults.addEventListener('click', (event) => {
+    const option = event.target.closest('.palette-option');
+    if (!option || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    followOption(option, false);
+});
+$$('[data-palette-close]', palette).forEach((element) => element.addEventListener('click', closePalette));
 
-    function setChangelogMinimized(minimized) {
-        changelogMinimized = minimized;
-        changelog.hidden = minimized;
-        document.querySelectorAll('[data-changelog-open]').forEach((button) => {
-            button.classList.toggle('is-active', !minimized);
-            button.setAttribute('aria-expanded', String(!minimized));
-            button.setAttribute('aria-label', minimized ? 'Abrir atualizações' : 'Minimizar atualizações');
+document.addEventListener('keydown', (event) => {
+    const typing = event.target.closest?.('input, textarea, select, [contenteditable="true"]');
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        if (palette.hidden) openPalette();
+        else closePalette();
+    } else if (event.key === '/' && !typing && palette.hidden) {
+        event.preventDefault();
+        openPalette();
+    } else if (event.key === 'Escape' && !palette.hidden) {
+        closePalette();
+    }
+});
+
+document.addEventListener('click', (event) => {
+    const opener = event.target.closest('[data-palette-open]');
+    if (!opener) return;
+    event.preventDefault();
+    if (drawer?.classList.contains('is-open')) setDrawer(false);
+    openPalette();
+});
+
+$$('[data-palette-trigger]').forEach((input) => {
+    input.addEventListener('focus', () => openPalette(input.value));
+    input.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        openPalette(input.value);
+    });
+});
+
+window.AvaloriumSearch = Object.freeze({
+    search: searchPages,
+    highlight,
+    thumbFor,
+    open: openPalette,
+    pages: allPages,
+});
+
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+if (isMac) $$('.header-search-kbd span:first-child, .palette-foot kbd, [data-kbd-mod]').forEach((key) => {
+    if (key.textContent === 'Ctrl') key.textContent = '⌘';
+});
+
+/* ---- src/scripts/50-page-ui.js ---- */
+// Recursos de leitura comuns a todas as páginas.
+
+// Progresso de leitura e "voltar ao topo" -------------------------------------------
+const readingProgress = document.createElement('div');
+readingProgress.className = 'reading-progress';
+readingProgress.setAttribute('aria-hidden', 'true');
+document.body.prepend(readingProgress);
+
+const backToTop = document.createElement('button');
+backToTop.type = 'button';
+backToTop.className = 'back-to-top';
+backToTop.setAttribute('aria-label', 'Voltar ao topo');
+backToTop.dataset.scrollTop = '';
+backToTop.tabIndex = -1;
+backToTop.innerHTML = icon('arrowUp');
+document.body.append(backToTop);
+
+let scrollTicking = false;
+function onScrollFrame() {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0;
+    readingProgress.style.setProperty('--reading-progress', progress.toFixed(4));
+    const visible = window.scrollY > 600;
+    backToTop.classList.toggle('is-visible', visible);
+    backToTop.tabIndex = visible ? 0 : -1;
+    scrollTicking = false;
+}
+window.addEventListener('scroll', () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(onScrollFrame);
+}, { passive: true });
+window.addEventListener('resize', onScrollFrame);
+onScrollFrame();
+
+document.addEventListener('click', (event) => {
+    if (!event.target.closest('[data-scroll-top]')) return;
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
+    $('.skip-link')?.focus({ preventScroll: true });
+});
+
+// Barras de capítulos: destaca a seção visível --------------------------------------
+const sectionNavLinks = $$('.cv-section-nav a[href^="#"], .system-section-nav a[href^="#"], .content-guide > nav a[href^="#"]');
+if (sectionNavLinks.length && 'IntersectionObserver' in window) {
+    const byId = new Map(sectionNavLinks.map((link) => [decodeURIComponent(link.hash.slice(1)), link]));
+    const visible = new Map();
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) visible.set(entry.target.id, entry.target.getBoundingClientRect().top);
+            else visible.delete(entry.target.id);
         });
+        const [id] = [...visible.entries()].sort((a, b) => a[1] - b[1])[0] || [];
+        if (!id) return;
+        sectionNavLinks.forEach((link) => link.removeAttribute('aria-current'));
+        const link = byId.get(id);
+        if (!link) return;
+        link.setAttribute('aria-current', 'true');
+        const bar = link.parentElement;
+        if (bar && bar.scrollWidth > bar.clientWidth) {
+            bar.scrollTo({ left: link.offsetLeft - bar.clientWidth / 2 + link.offsetWidth / 2, behavior: scrollBehavior() });
+        }
+    }, { rootMargin: '-30% 0px -55% 0px' });
+    byId.forEach((link, id) => {
+        const section = document.getElementById(id);
+        if (section) observer.observe(section);
+    });
+}
+
+// Links diretos para seções (copiar e compartilhar) -------------------------------
+function anchorTargetFor(heading) {
+    if (heading.id) return heading;
+    const section = heading.closest('section[id], article[id], div[id]');
+    if (!section || section.id === 'conteudo') return null;
+    // Só usa o id do contêiner quando este título é o primeiro título dele.
+    return $(':is(h2, h3)', section) === heading ? section : null;
+}
+
+$$('#conteudo :is(h2, h3)').forEach((heading) => {
+    const target = anchorTargetFor(heading);
+    if (!target || heading.querySelector('.heading-anchor') || heading.closest('nav, .palette, [data-no-anchor]')) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'heading-anchor';
+    button.setAttribute('aria-label', `Copiar link da seção ${heading.textContent.trim()}`);
+    button.innerHTML = icon('link');
+    button.addEventListener('click', async () => {
+        const url = `${window.location.href.split('#')[0]}#${target.id}`;
+        history.replaceState(null, '', `#${target.id}`);
         try {
-            localStorage.setItem('avalorium-changelog-minimized', String(minimized));
+            await navigator.clipboard.writeText(url);
+            toast('Link da seção copiado');
         } catch {
-            // O estado fica disponível somente nesta página.
+            toast('Link da seção no endereço do navegador', 'link');
         }
-    }
-
-    function focusChangelogTrigger() {
-        const desktop = window.matchMedia('(min-width: 1021px)').matches;
-        const trigger = document.querySelector(desktop ? '.desktop-nav-changelog' : '.changelog-mobile-trigger');
-        trigger?.focus();
-    }
-
-    changelogToggle.addEventListener('click', () => {
-        setChangelogMinimized(true);
-        focusChangelogTrigger();
     });
-    setChangelogMinimized(changelogMinimized);
+    heading.append(button);
+});
 
-    const mobileChangelogTrigger = document.createElement('button');
-    mobileChangelogTrigger.type = 'button';
-    mobileChangelogTrigger.className = 'changelog-mobile-trigger';
-    mobileChangelogTrigger.setAttribute('data-changelog-open', '');
-    mobileChangelogTrigger.setAttribute('aria-controls', 'changelog-widget');
-    mobileChangelogTrigger.setAttribute('aria-label', 'Abrir atualizações');
-    mobileChangelogTrigger.title = 'Atualizações';
-    mobileChangelogTrigger.innerHTML = '<span aria-hidden="true">✦</span>';
-    document.querySelector('.topbar-inner .server-pill')?.before(mobileChangelogTrigger);
+// Tabelas e blocos com rolagem horizontal: sombra indicando que há mais conteúdo ------
+function markScrollable(element) {
+    const update = () => {
+        const scrollable = element.scrollWidth - element.clientWidth > 4;
+        element.classList.toggle('is-scrollable', scrollable);
+        element.classList.toggle('is-at-start', element.scrollLeft <= 2);
+        element.classList.toggle('is-at-end', element.scrollLeft + element.clientWidth >= element.scrollWidth - 2);
+    };
+    element.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(element);
+    update();
+}
 
-    function toggleChangelogFromTrigger() {
-        setChangelogMinimized(!changelogMinimized);
+$$('#conteudo table').forEach((table) => {
+    const parent = table.parentElement;
+    if (!parent || parent.dataset.scrollHint) return;
+    const style = getComputedStyle(parent);
+    if (!/(auto|scroll)/.test(style.overflowX)) return;
+    parent.dataset.scrollHint = '';
+    markScrollable(parent);
+});
+
+// Links externos no conteúdo abrem em nova aba com indicação acessível ---------------
+$$('#conteudo a[href^="http"]').forEach((link) => {
+    if (link.host === window.location.host) return;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    if (!link.querySelector('img, svg') && !link.querySelector('.sr-only')) {
+        link.insertAdjacentHTML('beforeend', '<span class="sr-only"> (abre em nova aba)</span>');
     }
+});
 
-    mobileChangelogTrigger.addEventListener('click', toggleChangelogFromTrigger);
-    setChangelogMinimized(changelogMinimized);
+/* ---- src/scripts/60-content-widgets.js ---- */
+// Componentes usados dentro do conteúdo das páginas (ativados por atributos data-*).
 
+// Filtro de cards/linhas: <input data-filter-input> + itens [data-filter-row] -----------
+$$('[data-filter-input]').forEach((input) => {
+    const panel = input.closest('.tool-panel');
+    const scope = (panel && panel.nextElementSibling) || $('[data-filter-scope]');
+    if (!scope) return;
+    const rows = $$('[data-filter-row]', scope);
+    const empty = document.createElement('p');
+    empty.className = 'filter-empty';
+    empty.hidden = true;
+    scope.after(empty);
+
+    input.addEventListener('input', () => {
+        const query = normalizeText(input.value.trim());
+        let shown = 0;
+        rows.forEach((row) => {
+            const text = normalizeText(row.getAttribute('data-filter-text') || row.textContent);
+            const match = !query || text.includes(query);
+            row.classList.toggle('is-hidden', !match);
+            if (match) shown += 1;
+        });
+        empty.hidden = shown > 0;
+        empty.textContent = `Nenhum resultado para “${input.value.trim()}”. Tente outro termo.`;
+    });
+});
+
+// Lightbox: [data-image-lightbox="url"] ---------------------------------------------
+const lightboxTriggers = $$('[data-image-lightbox]');
+if (lightboxTriggers.length) {
+    const lightbox = document.createElement('div');
+    lightbox.className = 'image-lightbox';
+    lightbox.hidden = true;
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-label', 'Imagem ampliada');
+    lightbox.innerHTML = `
+        <button class="image-lightbox-backdrop" type="button" data-lightbox-close aria-label="Fechar imagem ampliada"></button>
+        <figure class="image-lightbox-panel">
+            <button class="image-lightbox-close" type="button" data-lightbox-close aria-label="Fechar imagem ampliada">${icon('close')}</button>
+            <img alt="">
+            <figcaption></figcaption>
+        </figure>`;
+    document.body.append(lightbox);
+    const image = $('img', lightbox);
+    const caption = $('figcaption', lightbox);
+    let returnFocus = null;
+
+    const close = () => {
+        if (lightbox.hidden) return;
+        lightbox.classList.remove('is-open');
+        lightbox.hidden = true;
+        image.removeAttribute('src');
+        document.documentElement.classList.remove('has-overlay');
+        returnFocus?.focus();
+    };
+
+    $$('[data-lightbox-close]', lightbox).forEach((button) => button.addEventListener('click', close));
     document.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape' || changelogMinimized) return;
-        setChangelogMinimized(true);
-        focusChangelogTrigger();
+        if (event.key === 'Escape') close();
     });
 
-    function showChangelogStatus(message) {
-        const status = document.createElement('p');
-        status.className = 'changelog-widget-status';
-        status.textContent = message;
-        changelogList.replaceChildren(status);
-    }
+    lightboxTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', (event) => {
+            event.preventDefault();
+            const source = $('img', trigger);
+            const src = trigger.getAttribute('data-image-lightbox') || source?.currentSrc || source?.src;
+            if (!src) return;
+            const alt = trigger.getAttribute('data-image-lightbox-alt') || source?.alt || '';
+            returnFocus = trigger;
+            image.src = src;
+            image.alt = alt || 'Imagem ampliada';
+            caption.textContent = alt;
+            caption.hidden = !alt;
+            lightbox.hidden = false;
+            document.documentElement.classList.add('has-overlay');
+            window.requestAnimationFrame(() => lightbox.classList.add('is-open'));
+            $('.image-lightbox-close', lightbox).focus();
+        });
+    });
+}
 
-    async function loadChangelog() {
+// Lista de comandos: "!comando - descrição" vira chip copiável + descrição -------------
+$$('[data-command-list] li').forEach((item) => {
+    const separatorIndex = item.textContent.indexOf(' - ');
+    if (separatorIndex < 0) return;
+    const command = item.textContent.slice(0, separatorIndex).trim();
+    const description = item.textContent.slice(separatorIndex + 3).trim();
+    // "!party / !pt" -> copia só a primeira forma
+    const copyValue = command.split('/')[0].trim();
+
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'command-chip';
+    chip.title = `Copiar ${copyValue}`;
+    chip.innerHTML = `<code>${escapeHtml(command)}</code>${icon('copy')}`;
+    chip.addEventListener('click', async () => {
         try {
-            const sources = [
-                new URL('assets/data/changelog.json', document.baseURI).href,
-                'https://fabiorockeiro.github.io/avaloriumwiki/assets/data/changelog.json',
-            ];
-            let data;
-            let lastError;
-            for (const source of new Set(sources)) {
-                try {
-                    const response = await fetch(source, { cache: 'no-cache' });
-                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                    data = await response.json();
-                    if (!Array.isArray(data.messages)) throw new Error('Changelog inválido');
-                    break;
-                } catch (error) {
-                    lastError = error;
-                }
-            }
-            if (!data) throw lastError;
-            if (!Array.isArray(data.messages) || data.messages.length === 0) {
-                showChangelogStatus('As atualizações ainda não foram sincronizadas. Veja o canal no Discord.');
-                return;
-            }
-
-            const channelUrl = /^https:\/\/discord\.com\/channels\/\d+\/\d+$/.test(data.channelUrl || '')
-                ? data.channelUrl : null;
-            if (channelUrl) changelogDiscord.href = channelUrl;
-
-            const renderer = window.AvaloriumDiscordChangelog;
-            if (!renderer) throw new Error('Discord changelog renderer unavailable');
-            const groups = renderer.groupByDate(data.messages.slice(0, 12));
-            const picker = document.createElement('div');
-            picker.className = 'changelog-widget-date-picker';
-            const pickerLabel = document.createElement('label');
-            pickerLabel.htmlFor = 'changelog-date-select';
-            pickerLabel.textContent = 'Atualizações de';
-            const select = document.createElement('select');
-            select.id = 'changelog-date-select';
-            groups.forEach((group) => {
-                const option = document.createElement('option');
-                option.value = group.key;
-                option.textContent = group.label + ' · ' + group.messages.length
-                    + (group.messages.length === 1 ? ' publicação' : ' publicações');
-                select.appendChild(option);
-            });
-            picker.append(pickerLabel, select);
-            changelogList.before(picker);
-            const showDate = () => {
-                const selected = groups.find((group) => group.key === select.value) || groups[0];
-                changelogList.replaceChildren(...selected.messages.map((message) =>
-                    renderer.renderEntry(message, channelUrl)));
-                changelogList.scrollTop = 0;
-            };
-            select.addEventListener('change', showDate);
-            showDate();
+            await navigator.clipboard.writeText(copyValue);
+            chip.classList.add('is-copied');
+            setTimeout(() => chip.classList.remove('is-copied'), 1200);
+            toast(`${copyValue} copiado`, 'check');
         } catch {
-            showChangelogStatus('Não foi possível carregar as atualizações. Acesse o Discord para ver as novidades.');
-        }
-    }
-
-    loadChangelog();
-
-    const readingProgress = document.createElement('div');
-    readingProgress.className = 'reading-progress';
-    readingProgress.setAttribute('aria-hidden', 'true');
-    document.body.prepend(readingProgress);
-
-    function updateReadingProgress() {
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0;
-        readingProgress.style.setProperty('--reading-progress', String(progress));
-    }
-
-    window.addEventListener('scroll', updateReadingProgress, { passive: true });
-    window.addEventListener('resize', updateReadingProgress);
-    updateReadingProgress();
-
-    const backToTopButton = document.createElement('button');
-    backToTopButton.className = 'back-to-top';
-    backToTopButton.type = 'button';
-    backToTopButton.setAttribute('aria-label', 'Voltar ao topo');
-    backToTopButton.setAttribute('title', 'Voltar ao topo');
-    backToTopButton.innerHTML = `
-        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m18 15-6-6-6 6"/>
-        </svg>
-    `;
-    document.body.appendChild(backToTopButton);
-
-    function updateBackToTopButton() {
-        const isVisible = window.scrollY > 500;
-        backToTopButton.classList.toggle('is-visible', isVisible);
-        backToTopButton.tabIndex = isVisible ? 0 : -1;
-    }
-
-    backToTopButton.addEventListener('click', () => {
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-    });
-
-    window.addEventListener('scroll', updateBackToTopButton, { passive: true });
-    updateBackToTopButton();
-
-    const drawer = document.querySelector('[data-drawer]');
-    const backdrop = document.querySelector('[data-drawer-close].drawer-backdrop');
-    const openButtons = document.querySelectorAll('[data-drawer-open]');
-    const closeButtons = document.querySelectorAll('[data-drawer-close]');
-
-    function setDrawer(open) {
-        if (!drawer || !backdrop) return;
-        drawer.classList.toggle('is-open', open);
-        drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-        backdrop.hidden = !open;
-        document.body.style.overflow = open ? 'hidden' : '';
-    }
-
-    openButtons.forEach((button) => {
-        button.addEventListener('click', () => setDrawer(true));
-    });
-
-    closeButtons.forEach((button) => {
-        button.addEventListener('click', () => setDrawer(false));
-    });
-
-    const onlineCountCacheKey = 'avalorium-online-count';
-    const onlineCountCacheTtl = 60 * 1000;
-
-    function getOnlineCountTargets() {
-        return Array.from(document.querySelectorAll('.server-pill[title="Players online"]'));
-    }
-
-    function setOnlineCountStatus(status) {
-        getOnlineCountTargets().forEach((pill) => {
-            pill.dataset.onlineStatus = status;
-        });
-    }
-
-    function updateOnlineCountDisplay(count, cached = false) {
-        getOnlineCountTargets().forEach((pill) => {
-            const countElement = pill.querySelector('strong');
-            if (!countElement) return;
-
-            countElement.textContent = String(count);
-            pill.dataset.onlineStatus = cached ? 'cached' : 'live';
-            pill.title = `${count} players online${cached ? ' (cache)' : ''}`;
-        });
-    }
-
-    function readCachedOnlineCount() {
-        try {
-            const cached = JSON.parse(localStorage.getItem(onlineCountCacheKey) || 'null');
-            if (!cached || !Number.isFinite(cached.count) || !Number.isFinite(cached.time)) return null;
-            if (Date.now() - cached.time > onlineCountCacheTtl) return null;
-            return cached.count;
-        } catch (error) {
-            return null;
-        }
-    }
-
-    function writeCachedOnlineCount(count) {
-        try {
-            localStorage.setItem(onlineCountCacheKey, JSON.stringify({
-                count,
-                time: Date.now(),
-            }));
-        } catch (error) {
-            // Local storage may be disabled; live updates still work.
-        }
-    }
-
-    function parseOnlineCountFromHtml(html) {
-        const match = html.match(/Players\s+Online:\s*(\d+)\s+Players\s+Online/i)
-            || html.match(/(\d+)\s+Players\s+Online/i);
-        if (!match) return null;
-
-        const count = Number(match[1]);
-        return Number.isFinite(count) ? count : null;
-    }
-
-    async function fetchOnlineCount() {
-        const localEndpoint = 'assets/data/online-count.json';
-        const localEndpointVersion = Math.floor(Date.now() / onlineCountCacheTtl);
-        const directEndpoint = 'https://avaloriumot.com/index.php/online';
-
-        try {
-            const response = await fetch(`${localEndpoint}?v=${localEndpointVersion}`, { cache: 'no-store' });
-            if (response.ok) {
-                const data = await response.json();
-                if (Number.isFinite(data.online)) return data.online;
-            }
-        } catch (error) {
-            // Try the public page below when the generated JSON is unavailable.
-        }
-
-        const response = await fetch(directEndpoint, { cache: 'no-store' });
-        if (!response.ok) throw new Error(`Online page returned ${response.status}`);
-
-        const html = await response.text();
-        const count = parseOnlineCountFromHtml(html);
-        if (count === null) throw new Error('Online count not found');
-
-        return count;
-    }
-
-    async function refreshOnlineCount() {
-        const targets = getOnlineCountTargets();
-        if (!targets.length) return;
-
-        const cachedCount = readCachedOnlineCount();
-        if (cachedCount !== null) {
-            updateOnlineCountDisplay(cachedCount, true);
-        } else {
-            targets.forEach((pill) => {
-                const countElement = pill.querySelector('strong');
-                if (countElement) {
-                    countElement.textContent = '--';
-                }
-            });
-            setOnlineCountStatus('loading');
-        }
-
-        try {
-            const count = await fetchOnlineCount();
-            updateOnlineCountDisplay(count);
-            writeCachedOnlineCount(count);
-        } catch (error) {
-            setOnlineCountStatus(cachedCount !== null ? 'cached' : 'offline');
-        }
-    }
-
-    refreshOnlineCount();
-
-    const scriptsZeroBotPages = new Set([
-        'fabio-rockeiro-scripts.html',
-    ]);
-
-    const huntsCustomMenuItems = [
-        { url: 'sanctum-of-fire-ice.html', title: 'Sanctum of Fire & Ice', description: 'Level 300 · Frezee, Firen e Firzen.', image: 'assets/media/hunts-custom/menu/freezee.png' },
-        { url: 'new-elfs-firzen.html', title: 'New Elfs Firzen', description: 'Level 800 · Hazard 10.', image: 'assets/media/hunts-custom/menu/firzen.png' },
-        { url: 'pyramid-of-azhrkhal-three-asuras.html', title: "Pyramid of Azhr'khal", description: 'Level 900 · Asuras verdadeiras.', image: 'assets/media/hunts-custom/menu/true-cursed-asura.png' },
-        { url: 'void-corruption-depths-outer-void.html', title: 'Void Corruption Depths — Outer Void', description: 'Level 1.000 · Hazard 12.', image: 'assets/media/hunts-custom/menu/void-demon-ravager.png' },
-        { url: 'void-corruption-depths-inner-netherbound.html', title: 'Void Corruption Depths — Netherbound', description: 'Level 1.000 · Hazard 12 · Zy’Thar.', image: 'assets/media/hunts-custom/menu/netherbound-demon.png' },
-        { url: 'the-fallen-usurpers.html', title: 'The Fallen Usurpers', description: 'Level 1.200 · Hazard 10 · Azkalon.', image: 'assets/media/hunts-custom/menu/fallen-usurper-knight.png' },
-    ];
-
-    const baseMenuSections = [
-        {
-            title: 'Sistemas',
-            icon: '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><path d="m5 5 4 4M15 15l4 4M19 5l-4 4M9 15l-4 4"/></svg>',
-            items: [
-                { url: 'divergence-system.html', title: 'Divergence', description: 'Divergence: level 400, Hazard 3, bosses elementais, custos e recompensas por faixa.', image: 'assets/media/menu/divergence-system.gif' },
-                { url: 'daily-quests.html', title: 'Daily Quests', description: 'Quest na Quest Room com cooldown de 23 horas, dois itens por baú e recompensas por raridade.', image: 'assets/media/daily-quests/chest-of-abundance.gif' },
-                { url: 'golden-raid-event.html', title: 'Golden Raid Event', description: 'Mina Dourada: 40 bosses por dia, Golden Event Tokens, recompensas e Event Reset.', image: 'assets/media/trinket-badges/golden-raid-token.gif' },
-                { url: 'conclave.html', title: 'Conclave', description: 'Evento semanal: doe Crystal Coins, libere bônus e vote com o Top 10.', image: 'assets/media/conclave/conclave-emblem.svg' },
-                { url: 'tasks-system.html', title: 'Tasks', description: 'Bounty Tasks, baús por dificuldade, Bounty Talisman e Weekly Tasks para trocar pontos na Hunting Task Shop.', image: 'assets/media/items-wiki/portables/portable task book.gif' },
-                { url: 'outfit-mount-bonus.html', title: 'Outfit & Mount Bônus', description: 'Obtenha cosméticos e use !outfitbonus para distribuir pontos em bônus de Cosmetic Mastery.', image: 'assets/media/menu/outfits.gif' },
-                { url: 'stones-guia-completo.html', title: 'Rarity & Elemental Stones', description: 'Identificação progressiva, slots, ferramentas e bônus das elemental stones.', image: 'assets/media/menu/stones-guia-completo.gif' },
-                { url: 'reliquary-system.html', title: 'Reliquary', description: 'Progressão em 81 níveis com itens, gold e Kron Cubes por faixa.', image: 'assets/media/reliquary/arcane-kube.png' },
-                { url: 'sistema-de-craft.html', title: 'Sistema de Craft', description: 'Receitas, custos e materiais para itens especiais, utilitários e upgrades.', image: 'assets/media/menu/sistema-de-craft.gif' },
-                { url: 'upgrade-stones.html', title: 'Upgrade Stones', description: 'Chances, limites e efeitos das stones usadas para evoluir equipamentos.', image: 'assets/media/items-wiki/Craft/upgrade stone lvl 1.gif' },
-                { url: 'character-upgrades.html', title: 'Character Upgrades', description: 'Spell Badges, Upgrade Potions e Golden Raid Tokens no Avalorium Character Upgrade.', image: 'assets/media/character-upgrades/character-upgrades.gif' },
-                { url: 'dark-totem-daily.html', title: 'Dark Totem Daily', description: 'Boss diário das 20h: loot geral, Rewards de maior dano e sorteio, e Special Invasion Map.', image: 'assets/media/menu/dark-totem-daily.gif' },
-                { url: 'monster-hunter.html', title: 'Monster Hunter', description: 'Evento de caça com criatura sorteada, ranking por abates e recompensas especiais.', image: 'assets/media/items-wiki/Consumables/more points wheel.gif' },
-                { url: 'roulette-system.html', title: 'Roulette', description: 'Roleta, Slot Machines, Roulette Token e recompensas da Season 1.', image: 'assets/media/roulette-system/63110-roulette-token.gif' },
-                { url: 'rune-system.html', title: 'Enchanted Refil', description: 'Enchanted Tables, refils, produção por vocação e bônus de combate.', image: 'assets/media/menu/rune-system.gif' },
-                { url: 'voucher-system.html', title: 'Voucher', description: 'Ative e controle bônus temporários de EXP, loot, skills, bestiary, task kill e stamina protegida.', image: 'assets/media/voucher-system/golden-newspaper.gif' },
-                { url: 'hireling-enchanter.html', title: 'Hireling Enchanter', description: 'Produção enchanted offline, tiers de maestria e até três Workshop Slots.', image: 'assets/media/hireling-enchanter/hireling-enchanter.png' },
-                { url: 'castle-war.html', title: 'Castle War', description: 'Guerra diária de guilds pelo trono, Blood Coins e bônus de domínio.', image: 'assets/media/castle-war/castle-war-icon-transparent.png' },
-                { url: 'animus-mastery-soulpit.html', title: 'Animus Mastery &amp; SoulPit', description: 'Animus, Anonymous Mastery, Soul Cores e bônus de experiência.', image: 'assets/media/menu/animus-mastery-soulpit.gif' },
-            ],
-        },
-        {
-            title: 'Server Info',
-            icon: '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a3 3 0 0 1 3-3h13v18H7a3 3 0 0 0-3 3V5Z"/><path d="M4 19a3 3 0 0 1 3-3h13"/></svg>',
-            items: [
-                { url: 'exalted-forge.html', title: 'Tiers', description: 'Bônus por tier de equipamentos e Spell Badges, fusão e convergence na forja.', image: 'assets/media/exalted-forge/exalted-core.gif' },
-                { url: 'cadeia.html', title: 'Cadeia', description: 'Penas administrativas, fiança, Jail Warden, bloqueios e comandos.', image: 'assets/media/cadeia/prisoner.png' },
-                { url: 'comandos-do-servidor.html', title: 'Comandos do Servidor', description: 'Lista completa de comandos, organizada por categoria e função.', image: 'assets/media/menu/comandos-do-servidor.gif' },
-                { url: 'stamina.html', title: 'Stamina', description: 'Faixas, recuperação, banheiras e a quest de Stamina Bottle e Extension.', image: 'assets/media/items-wiki/Consumables/stamina bottler.gif' },
-                { url: 'aumento-das-taints.html', title: 'Aumento das Taints', description: 'Soul War, Sanguine, Hazard, Void Hazard e Radiant Taints: bônus de XP, loot e chance de Devoted.', image: 'assets/media/taints/goshnar-taint.gif' },
-                { url: 'draeven.html', title: 'Dreaven', description: 'Quebre equipamentos T1, troque planos por um T1 à escolha e evolua peças para T2.', image: 'assets/media/draeven/draeven-icon.png' },
-            ],
-        },
-        // Itens e Equipamentos e Colecionaveis ficam ocultos por enquanto.
-    ];
-
-    function getDesktopMenuLinks(items, extraClass = '') {
-        const currentPage = getCurrentPage();
-
-        return items.map((item) => `
-            <a class="desktop-nav-link ${item.url === currentPage ? 'active' : ''} ${extraClass}" href="${item.url}">
-                <img src="${item.image}" alt="" loading="lazy">
-                <span>${item.title}</span>
-            </a>
-        `).join('');
-    }
-
-    function getHuntsDesktopLinks() {
-        const currentPage = getCurrentPage();
-        return huntsCustomMenuItems.map((item) => `
-            <a class="desktop-nav-link ${item.url === currentPage ? 'active' : ''}" href="${item.url}">
-                <span class="hunt-menu-icon" aria-hidden="true"><img src="${item.image}" alt="" loading="lazy"></span>
-                <span>${item.title}</span>
-            </a>
-        `).join('');
-    }
-
-    function injectDesktopNavigation() {
-        const topbar = document.querySelector('.topbar');
-        if (!topbar || topbar.querySelector('.desktop-nav')) return;
-
-        const systems = baseMenuSections[0].items;
-        const serverInfo = baseMenuSections[1].items;
-        const currentPage = getCurrentPage();
-        const systemsActive = systems.some((item) => item.url === currentPage);
-        const serverInfoActive = serverInfo.some((item) => item.url === currentPage);
-        const huntsActive = currentPage === 'hunts-custom.html' || huntsCustomMenuItems.some((item) => item.url === currentPage);
-        const scriptsActive = scriptsZeroBotPages.has(currentPage);
-
-        topbar.insertAdjacentHTML('beforeend', `
-            <nav class="desktop-nav" aria-label="Navegacao principal da wiki">
-                <div class="desktop-nav-inner">
-                    <div class="desktop-nav-group desktop-nav-group-systems ${systemsActive ? 'active' : ''}">
-                        <button type="button" class="desktop-nav-trigger" aria-expanded="false">
-                            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><path d="m5 5 4 4M15 15l4 4M19 5l-4 4M9 15l-4 4"/></svg>
-                            <span>Sistemas</span>
-                            <svg class="desktop-nav-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-                        </button>
-                        <div class="desktop-nav-dropdown desktop-nav-mega">
-                            <div class="desktop-nav-heading"><strong>Sistemas</strong><span>${systems.length} guias disponíveis</span></div>
-                            <div class="desktop-nav-grid">${getDesktopMenuLinks(systems)}</div>
-                        </div>
-                    </div>
-
-                    <div class="desktop-nav-group ${serverInfoActive ? 'active' : ''}">
-                        <button type="button" class="desktop-nav-trigger" aria-expanded="false">
-                            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-                            <span>Server Info</span>
-                            <svg class="desktop-nav-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-                        </button>
-                        <div class="desktop-nav-dropdown desktop-nav-compact">
-                            <div class="desktop-nav-heading"><strong>Server Info</strong><span>Informações e utilidades</span></div>
-                            ${getDesktopMenuLinks(serverInfo)}
-                        </div>
-                    </div>
-
-                    <div class="desktop-nav-group ${huntsActive ? 'active' : ''}">
-                        <button type="button" class="desktop-nav-trigger" aria-expanded="false">
-                            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6M16 16l3 3M19 13l2-2"/></svg>
-                            <span>Hunt Custom</span>
-                            <svg class="desktop-nav-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-                        </button>
-                        <div class="desktop-nav-dropdown desktop-nav-compact desktop-nav-hunts">
-                            <div class="desktop-nav-heading"><strong>Hunt Custom</strong><span>6 hunts disponíveis</span></div>
-                            ${getHuntsDesktopLinks()}
-                        </div>
-                    </div>
-
-                    <a class="desktop-nav-direct ${scriptsActive ? 'active' : ''}" href="fabio-rockeiro-scripts.html">
-                        <img src="assets/media/scripts-zerobot/fabio-rockeiro-bot-icon.png" alt="">
-                        <span>Scripts Fabio Rockeiro</span>
-                    </a>
-
-                    <button type="button" class="desktop-nav-direct desktop-nav-changelog" data-changelog-open aria-controls="changelog-widget" aria-expanded="${!changelogMinimized}">
-                        <span class="desktop-nav-changelog-icon" aria-hidden="true">✦</span>
-                        <span>Atualizações</span>
-                        <span class="desktop-nav-changelog-dot" aria-hidden="true"></span>
-                    </button>
-                </div>
-            </nav>
-        `);
-
-        const changelogNavTrigger = topbar.querySelector('.desktop-nav-changelog');
-        changelogNavTrigger?.addEventListener('click', toggleChangelogFromTrigger);
-        function positionChangelog() {
-            const panelTop = Math.ceil(topbar.getBoundingClientRect().bottom + 8);
-            changelog.style.top = `${panelTop}px`;
-            changelog.style.maxHeight = `${Math.max(160, window.innerHeight - panelTop - 12)}px`;
-            if (window.matchMedia('(min-width: 1021px)').matches && changelogNavTrigger) {
-                changelog.style.right = `${Math.max(12, window.innerWidth - changelogNavTrigger.getBoundingClientRect().right)}px`;
-            } else {
-                changelog.style.removeProperty('right');
-            }
-        }
-        window.addEventListener('resize', positionChangelog);
-        document.fonts?.ready.then(positionChangelog);
-        positionChangelog();
-        setChangelogMinimized(changelogMinimized);
-
-        const groups = Array.from(topbar.querySelectorAll('.desktop-nav-group'));
-        const closeDesktopMenus = (exception) => {
-            groups.forEach((group) => {
-                if (group === exception) return;
-                group.classList.remove('is-open');
-                group.querySelector('.desktop-nav-trigger')?.setAttribute('aria-expanded', 'false');
-            });
-        };
-
-        groups.forEach((group) => {
-            const trigger = group.querySelector('.desktop-nav-trigger');
-            trigger?.addEventListener('click', () => {
-                const open = !group.classList.contains('is-open');
-                closeDesktopMenus(group);
-                group.classList.toggle('is-open', open);
-                trigger.setAttribute('aria-expanded', String(open));
-            });
-        });
-
-        document.addEventListener('click', (event) => {
-            if (!topbar.querySelector('.desktop-nav')?.contains(event.target)) closeDesktopMenus();
-        });
-
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') closeDesktopMenus();
-        });
-    }
-
-    function getCurrentPage() {
-        const page = window.location.pathname.split('/').pop();
-        return (page || 'index.html').toLowerCase();
-    }
-
-    injectDesktopNavigation();
-
-    function getBaseMenuSection(section) {
-        const currentPage = getCurrentPage();
-        const isOpen = section.title === 'Sistemas';
-        const links = section.items.map((item) => {
-            const isActive = item.url === currentPage;
-
-            return `
-                    <a class="${isActive ? 'active' : ''}" href="${item.url}">
-                        <img src="${item.image}" alt="" loading="lazy">
-                        <span>
-                            <strong>${item.title}</strong>
-                        </span>
-                    </a>
-                `;
-        }).join('');
-
-        return `
-            <section class="menu-section ${isOpen ? 'is-open' : ''}">
-                <button type="button" class="menu-section-button" data-section-toggle>
-                    <span>${section.icon}</span>
-                    <strong>${section.title}</strong>
-                    <small>${section.items.length}</small>
-                </button>
-                <div class="menu-links">
-                    ${links}
-                </div>
-            </section>
-        `;
-    }
-
-    function injectBaseWikiMenus() {
-        const baseMenu = baseMenuSections.map(getBaseMenuSection).join('');
-
-        document.querySelectorAll('.drawer-menu, .sidebar-sticky').forEach((container) => {
-            if (container.querySelector('.menu-section')) return;
-
-            const title = container.querySelector('.sidebar-title');
-            if (title) {
-                title.insertAdjacentHTML('afterend', baseMenu);
-            } else {
-                container.insertAdjacentHTML('beforeend', baseMenu);
-            }
-        });
-    }
-
-    function syncSidebarArticleCounters() {
-        document.querySelectorAll('.sidebar-sticky').forEach((container) => {
-            const counter = container.querySelector('.sidebar-title small');
-            if (!counter) return;
-            const totalLinks = container.querySelectorAll('.menu-links a').length;
-            counter.textContent = `${totalLinks} artigos`;
-        });
-    }
-
-    injectBaseWikiMenus();
-
-    function getScriptsZeroBotMenu() {
-        const currentPage = getCurrentPage();
-        const isOpen = false;
-        const isActive = currentPage === 'fabio-rockeiro-scripts.html';
-
-        return `
-            <section class="menu-section ${isOpen ? 'is-open' : ''}" data-scripts-zerobot-menu>
-                <button type="button" class="menu-section-button" data-section-toggle>
-                    <span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/><path d="m13 4-2 16"/></svg></span>
-                    <strong>SCRIPTS e DOWNLOADS</strong>
-                    <small>1</small>
-                </button>
-                <div class="menu-links">
-                    <a class="${isActive ? 'active' : ''}" href="fabio-rockeiro-scripts.html">
-                        <img src="assets/media/scripts-zerobot/fabio-rockeiro-bot-icon.png" alt="" loading="lazy">
-                        <span>
-                            <strong>FABIO ROCKEIRO - SCRIPTS e DOWNLOADS</strong>
-                        </span>
-                    </a>
-                </div>
-            </section>
-        `;
-    }
-
-    function injectScriptsZeroBotMenu() {
-        document.querySelectorAll('.drawer-menu, .sidebar-sticky').forEach((container) => {
-            if (container.querySelector('[data-scripts-zerobot-menu]')) return;
-            container.insertAdjacentHTML('beforeend', getScriptsZeroBotMenu());
-        });
-
-        document.querySelectorAll('.sidebar-title small').forEach((counter) => {
-            if (counter.dataset.scriptsZeroBotCounted) return;
-            counter.dataset.scriptsZeroBotCounted = 'true';
-            counter.textContent = counter.textContent.replace(/\d+/, (value) => String(Number(value) + 1));
-        });
-    }
-
-    injectScriptsZeroBotMenu();
-
-    function getHuntsCustomMenu() {
-        const currentPage = getCurrentPage();
-        const isOpen = currentPage === 'hunts-custom.html' || huntsCustomMenuItems.some((item) => item.url === currentPage);
-        const links = huntsCustomMenuItems.map((item) => `
-                    <a class="${item.url === currentPage ? 'active' : ''}" href="${item.url}">
-                        <span class="hunt-menu-icon" aria-hidden="true"><img src="${item.image}" alt="" loading="lazy"></span>
-                        <span><strong>${item.title}</strong></span>
-                    </a>
-                `).join('');
-        return `
-            <section class="menu-section ${isOpen ? 'is-open' : ''}" data-hunts-custom-menu>
-                <button type="button" class="menu-section-button" data-section-toggle>
-                    <span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 3 3"/><path d="m19 13 2-2"/></svg></span>
-                    <strong>Hunt Custom</strong>
-                    <small>${huntsCustomMenuItems.length}</small>
-                </button>
-                <div class="menu-links">${links}</div>
-            </section>
-        `;
-    }
-
-    function injectHuntsCustomMenu() {
-        document.querySelectorAll('.drawer-menu, .sidebar-sticky').forEach((container) => {
-            if (container.querySelector('[data-hunts-custom-menu]')) return;
-
-            const guideSection = Array.from(container.querySelectorAll('.menu-section')).find((section) => {
-                const sectionTitle = section.querySelector('.menu-section-button strong');
-                return sectionTitle && sectionTitle.textContent.trim() === 'Server Info';
-            });
-
-            if (guideSection) {
-                guideSection.insertAdjacentHTML('afterend', getHuntsCustomMenu());
-            } else {
-                container.insertAdjacentHTML('afterbegin', getHuntsCustomMenu());
-            }
-        });
-
-    }
-
-    injectHuntsCustomMenu();
-    syncSidebarArticleCounters();
-
-    const craftMaterialIcons = [
-        { pattern: /\bironblood backpack\b/i, image: 'assets/media/craft-utilities/ironblood.png' },
-        { pattern: /\bpoison backpack\b/i, image: 'assets/media/craft-utilities/poison.png' },
-        { pattern: /\blothlorien backpack\b/i, image: 'assets/media/craft-utilities/lothlorien.png' },
-        { pattern: /\bcorrupted backpack\b/i, image: 'assets/media/craft-utilities/corrupted.png' },
-        { pattern: /\bgold tokens?\b/i, image: 'assets/media/items-wiki/Craft/Gold_Token.gif' },
-        { pattern: /\b\d+\s*k{2,3}s?\b|\bcrystal coins?\b/i, image: 'assets/media/items-wiki/Craft/Crystal_Coin.gif' },
-        { pattern: /\bsilver tokens?\b/i, image: 'assets/media/items-wiki/Craft/Silver_Token.gif' },
-        { pattern: /\bwarzone tokens?\b/i, image: 'assets/media/items-wiki/Craft/expert wz token.gif' },
-        { pattern: /\bdivergence tokens?\b/i, image: 'assets/media/items-wiki/Others/divergence token.gif' },
-        { pattern: /\bboss tokens?\b/i, image: 'assets/media/items-wiki/Others/boss token.gif' },
-        { pattern: /\bhard task tokens?\b/i, image: 'assets/media/items-wiki/Others/task token.gif' },
-        { pattern: /\btask tokens?\b/i, image: 'assets/media/items-wiki/Others/task token.gif' },
-        { pattern: /\bmajor crystalline tokens?\b/i, image: 'assets/media/items-wiki/Craft/Major_Crystalline_Token.gif' },
-        { pattern: /\bgreater fragments?\b/i, image: 'assets/media/craft-progression/fragments/greater-fragment.gif' },
-        { pattern: /\blesser fragments?\b/i, image: 'assets/media/craft-progression/fragments/lesser-fragment.gif' },
-        { pattern: /\bexalted cores?\b/i, image: 'assets/media/craft-progression/materials/exalted-core.gif' },
-        { pattern: /\bpiece of massacre.+shell\b/i, image: 'assets/media/craft-progression/materials/piece-of-massacres-shell.gif' },
-        { pattern: /\bmr\. punish.+handcuffs\b/i, image: 'assets/media/craft-progression/materials/mr-punishs-handcuffs.gif' },
-        { pattern: /\bdracola.+eye\b/i, image: 'assets/media/craft-progression/materials/dracolas-eye.gif' },
-        { pattern: /\bhandmaiden.+protector\b/i, image: 'assets/media/craft-progression/materials/handmaidens-protector.gif' },
-        { pattern: /\bimperor.+trident\b/i, image: 'assets/media/craft-progression/materials/imperors-trident.gif' },
-        { pattern: /\bplasmother.+remains\b/i, image: 'assets/media/craft-progression/materials/plasmothers-remains.gif' },
-        { pattern: /\bcountess sorrow.+frozen tear\b/i, image: 'assets/media/craft-progression/materials/countess-sorrows-frozen-tear.gif' },
-        { pattern: /\bdemonic essence\b/i, image: 'assets/media/craft-progression/materials/demonic-essence.gif' },
-        { pattern: /\btainted hearts?\b/i, image: 'assets/media/items-wiki/Craft/Tainted_Heart.gif' },
-        { pattern: /\bdarklight hearts?\b/i, image: 'assets/media/items-wiki/Craft/Darklight_Heart.gif' },
-        { pattern: /\bthe essence of murcion\b/i, image: 'assets/media/items-wiki/Craft/the essence of Murcion.gif' },
-        { pattern: /\bthe essence of ichgahal\b/i, image: 'assets/media/items-wiki/Craft/the essence of Ichgahal.gif' },
-        { pattern: /\bthe essence of vemiath\b/i, image: 'assets/media/items-wiki/Craft/the essence of Vemiath.gif' },
-        { pattern: /\bthe essence of chagorz\b/i, image: 'assets/media/items-wiki/Craft/the essence of Chagorz.gif' },
-        { pattern: /\bchalice of energy\b/i, image: 'assets/media/items-wiki/Craft/energy chalice.gif' },
-        { pattern: /\bchalice of death\b/i, image: 'assets/media/items-wiki/Craft/deathchalice.gif.gif' },
-        { pattern: /\bchalice of earth\b/i, image: 'assets/media/items-wiki/Craft/earthchalice.gif' },
-        { pattern: /\bchalice of ice\b/i, image: 'assets/media/items-wiki/Craft/icechalice.gif' },
-        { pattern: /\bchalice of holy\b/i, image: 'assets/media/items-wiki/Craft/holychalice.gif' },
-        { pattern: /\bchalice of physical\b/i, image: 'assets/media/items-wiki/Craft/physicalchalice.gif' },
-        { pattern: /\bchalice of fire\b/i, image: 'assets/media/items-wiki/Craft/firechalice.gif' },
-        { pattern: /\bprecious metal bars?\b/i, image: 'assets/media/items-wiki/Craft/precious metal bar.gif' },
-        { pattern: /\bprecious gold bars?\b/i, image: 'assets/media/items-wiki/Craft/precious gold bar.gif' },
-        { pattern: /\belemental cores?\b/i, image: 'assets/media/items-wiki/Craft/elemental_core.gif' },
-        { pattern: /\bsanguine upgrade\b/i, image: 'assets/media/items-wiki/Craft/sanguine upgrade.gif' },
-        { pattern: /\bupgrade stones? lvl 1\b/i, image: 'assets/media/items-wiki/Craft/upgrade stone lvl 1.gif' },
-        { pattern: /\bupgrade stones? lvl 2\b/i, image: 'assets/media/items-wiki/Craft/upgrade stone lvl 2.gif' },
-        { pattern: /\bupgrade stones? lvl 3\b/i, image: 'assets/media/items-wiki/Craft/upgrade stone lvl 3.gif' },
-        { pattern: /\bupgrade stones? lvl 4\b/i, image: 'assets/media/items-wiki/Craft/upgrade stone lvl 4.gif' },
-        { pattern: /\bburningfrost sigil\b/i, image: 'assets/media/items-wiki/Craft/burningfrost sigil.gif' },
-        { pattern: /\bpoisonstorm sigil\b/i, image: 'assets/media/items-wiki/Craft/poisonstorm sigil.gif' },
-        { pattern: /\bsaintdying sigil\b/i, image: 'assets/media/items-wiki/Craft/saintdying sigil.gif' },
-        { pattern: /\bburningfrost pendulet\b/i, image: 'assets/media/items-wiki/Craft/burningfrost pendulet.gif' },
-        { pattern: /\bpoisonstorm pendulet\b/i, image: 'assets/media/items-wiki/Craft/poisonstorm pendulet.gif' },
-        { pattern: /\bsaintdying pendulet\b/i, image: 'assets/media/items-wiki/Craft/saintdying pendulet.gif' },
-        { pattern: /\bdamage ring of fire\b/i, image: 'assets/media/accessory-craft/damage/damage-ring-fire.gif' },
-        { pattern: /\bdamage ring of ice\b/i, image: 'assets/media/accessory-craft/damage/damage-ring-ice.gif' },
-        { pattern: /\bdamage ring of earth\b/i, image: 'assets/media/accessory-craft/damage/damage-ring-earth.gif' },
-        { pattern: /\bdamage ring of energy\b/i, image: 'assets/media/accessory-craft/damage/damage-ring-energy.gif' },
-        { pattern: /\bdamage ring of holy\b/i, image: 'assets/media/accessory-craft/damage/damage-ring-holy.gif' },
-        { pattern: /\bdamage ring of death\b/i, image: 'assets/media/accessory-craft/damage/damage-ring-death.gif' },
-        { pattern: /\bdamage ring of physical\b/i, image: 'assets/media/accessory-craft/damage/damage-ring-physical.gif' },
-        { pattern: /\bdamage amulet of fire\b/i, image: 'assets/media/accessory-craft/damage/damage-amulet-fire.gif' },
-        { pattern: /\bdamage amulet of ice\b/i, image: 'assets/media/accessory-craft/damage/damage-amulet-ice.gif' },
-        { pattern: /\bdamage amulet of earth\b/i, image: 'assets/media/accessory-craft/damage/damage-amulet-earth.gif' },
-        { pattern: /\bdamage amulet of energy\b/i, image: 'assets/media/accessory-craft/damage/damage-amulet-energy.gif' },
-        { pattern: /\bdamage amulet of holy\b/i, image: 'assets/media/accessory-craft/damage/damage-amulet-holy.gif' },
-        { pattern: /\bdamage amulet of death\b/i, image: 'assets/media/accessory-craft/damage/damage-amulet-death.gif' },
-        { pattern: /\bdamage amulet of physical\b/i, image: 'assets/media/accessory-craft/damage/damage-amulet-physical.gif' },
-        { pattern: /\bdefense ring of death\b/i, image: 'assets/media/items-wiki/Craft/defring1.gif' },
-        { pattern: /\bdefense ring of energy\b/i, image: 'assets/media/items-wiki/Craft/defring2.gif' },
-        { pattern: /\bdefense ring of holy\b/i, image: 'assets/media/items-wiki/Craft/defring3.gif' },
-        { pattern: /\bdefense ring of ice\b/i, image: 'assets/media/items-wiki/Craft/defring4.gif' },
-        { pattern: /\bdefense ring of fire\b/i, image: 'assets/media/items-wiki/Craft/defring5.gif' },
-        { pattern: /\bdefense ring of earth\b/i, image: 'assets/media/items-wiki/Craft/defring6.gif' },
-        { pattern: /\bdefense amulet of fire\b/i, image: 'assets/media/items-wiki/Craft/defamulet3.gif' },
-        { pattern: /\bdefense amulet of holy\b/i, image: 'assets/media/items-wiki/Craft/defamulet4.gif' },
-        { pattern: /\bdefense amulet of energy\b/i, image: 'assets/media/items-wiki/Craft/defamulet5.gif' },
-        { pattern: /\bdefense amulet of death\b/i, image: 'assets/media/items-wiki/Craft/defamuletdeath.gif' },
-        { pattern: /\bdefense amulet of earth\b/i, image: 'assets/media/items-wiki/Craft/defamuletearth.gif' },
-        { pattern: /\bdefense amulet of ice\b/i, image: 'assets/media/items-wiki/Craft/defamuletice.gif' },
-    ];
-
-    function escapeHtml(value) {
-        return value
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
-    }
-
-    function getCraftMaterialIcon(material) {
-        const icon = craftMaterialIcons.find((item) => item.pattern.test(material));
-        return icon ? icon.image : '';
-    }
-
-    function enhanceCraftMaterialCells() {
-        document.querySelectorAll('.craft-recipe-table tbody td:nth-child(4)').forEach((cell) => {
-            if (cell.dataset.materialIconsReady) return;
-            const materials = cell.textContent.split(',').map((material) => material.trim()).filter(Boolean);
-            if (materials.length === 0) return;
-
-            const html = materials.map((material, index) => {
-                const ending = material.match(/[.;]$/)?.[0] || '';
-                const label = ending ? material.slice(0, -1).trim() : material;
-                const icon = getCraftMaterialIcon(label);
-                const separator = index < materials.length - 1 ? ',' : ending;
-                const content = icon
-                    ? `<img src="${icon}" alt="" loading="lazy"> ${escapeHtml(label)}`
-                    : escapeHtml(label);
-
-                return `<span class="craft-material${icon ? ' has-icon' : ''}">${content}${separator}</span>`;
-            }).join('');
-
-            cell.dataset.materialIconsReady = 'true';
-            cell.innerHTML = `<span class="craft-materials">${html}</span>`;
-        });
-    }
-
-    enhanceCraftMaterialCells();
-
-    const craftSectionLinks = [...document.querySelectorAll('.cv-section-nav a[href^="#"], .system-section-nav a[href^="#"]')];
-    const craftCollapsibleSections = [...document.querySelectorAll('[data-craft-collapse]')];
-    const craftMobile = window.matchMedia('(max-width: 700px)');
-
-    function setCraftSectionExpanded(section, expanded) {
-        const heading = section.querySelector(':scope > :is(.cv-heading,.ct-heading,.cu-heading)');
-        const button = heading?.querySelector('.craft-collapse-toggle');
-        section.classList.toggle('is-collapsed', craftMobile.matches && !expanded);
-        [...section.children].forEach((child) => {
-            if (child !== heading) child.hidden = craftMobile.matches && !expanded;
-        });
-        if (button) button.setAttribute('aria-expanded', String(!craftMobile.matches || expanded));
-    }
-
-    function revealCraftTarget(target) {
-        const section = target?.closest('[data-craft-collapse]');
-        if (section) setCraftSectionExpanded(section, true);
-    }
-
-    craftCollapsibleSections.forEach((section, index) => {
-        const heading = section.querySelector(':scope > :is(.cv-heading,.ct-heading,.cu-heading)');
-        if (!heading) return;
-        const title = heading.querySelector('h2')?.textContent.trim() || 'seção';
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'craft-collapse-toggle';
-        button.setAttribute('aria-label', `Alternar ${title}`);
-        button.addEventListener('click', () => {
-            setCraftSectionExpanded(section, button.getAttribute('aria-expanded') !== 'true');
-        });
-        heading.append(button);
-        const hashTarget = location.hash ? section.querySelector(location.hash) : null;
-        setCraftSectionExpanded(section, index === 0 || section.matches(location.hash || ':not(*)') || Boolean(hashTarget));
-    });
-
-    craftMobile.addEventListener('change', () => {
-        craftCollapsibleSections.forEach((section, index) => setCraftSectionExpanded(section, index === 0));
-    });
-
-    craftSectionLinks.forEach((link) => {
-        link.addEventListener('click', () => revealCraftTarget(document.querySelector(link.hash)));
-    });
-
-    window.addEventListener('hashchange', () => {
-        if (location.hash) revealCraftTarget(document.querySelector(location.hash));
-    });
-
-    if (craftSectionLinks.length && 'IntersectionObserver' in window) {
-        const byId = new Map(craftSectionLinks.map((link) => [link.hash.slice(1), link]));
-        const observer = new IntersectionObserver((entries) => {
-            const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-            if (!visible) return;
-            craftSectionLinks.forEach((link) => link.removeAttribute('aria-current'));
-            byId.get(visible.target.id)?.setAttribute('aria-current', 'true');
-        }, { rootMargin: '-25% 0px -60%', threshold: [0, .25, .5] });
-        byId.forEach((link, id) => {
-            const section = document.getElementById(id);
-            if (section) observer.observe(section);
-        });
-    }
-
-    const craftAttributeSvgIcons = {
-        shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-base" d="M12 2.8 4 6v6.1c0 4.1 3.8 7.1 8 9.1 4.2-2 8-5 8-9.1V6l-8-3.2Z"/><path d="m8.5 12 2.3 2.4 4.8-5"/></svg>',
-        weapon: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 17.5-8-8L3 6V3h3l3.5 3.5 8 8"/><path d="m13 19 6-6M16 16l3 3"/></svg>',
-        target: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
-        life: '<svg class="icon-life" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8S5.3 10.8 5.3 15a6.7 6.7 0 0 0 13.4 0c0-4.2-6.7-12.2-6.7-12.2Z"/></svg>',
-        mana: '<svg class="icon-mana" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8S5.3 10.8 5.3 15a6.7 6.7 0 0 0 13.4 0c0-4.2-6.7-12.2-6.7-12.2Z"/></svg>',
-        magic: '<svg class="icon-magic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 11-11 2 2L6 22 4 20Z"/><path d="m18 2 .7 2.3L21 5l-2.3.7L18 8l-.7-2.3L15 5l2.3-.7L18 2Z"/><path d="M9 3v3M7.5 4.5h3M20 13v2M19 14h2"/></svg>',
-        range: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-        deathAttack: '<svg class="icon-death-attack" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 11.2a6.5 6.5 0 1 1 13 0c0 2.4-1.1 4.3-3 5.5V21h-7v-4.3c-1.9-1.2-3-3.1-3-5.5Z"/><circle cx="9.3" cy="11.2" r="1.35"/><circle cx="14.7" cy="11.2" r="1.35"/><path d="m12 13.2-1 1.6h2l-1-1.6ZM9.5 18h5M11 18v3m2-3v3"/></svg>',
-    };
-
-    const elementColors = {
-        fire: '#ff7048', energy: '#b069ff', death: '#eef2f7', earth: '#55c878',
-        ice: '#70dcff', holy: '#ffd86b', physical: '#b8c0cc',
-    };
-
-    function getElementName(text) {
-        return Object.keys(elementColors).find((element) => new RegExp(`\\b${element}\\b`, 'i').test(text)) || '';
-    }
-
-    function getElementSymbol(element) {
-        const symbols = {
-            fire: '<path d="M12 2.5c1.4 4.2 5.2 5.5 5.2 10.3A5.3 5.3 0 0 1 6.6 13c0-2.4 1.3-4.2 3.1-6l.5 4.1c2.1-2.3 2.5-5.2 1.8-8.6Z"/>',
-            energy: '<path d="m13 2-7 12h5l-1 8 8-13h-5V2Z"/>',
-            death: '<path d="M6 12a6 6 0 1 1 12 0v5H6v-5Z"/><circle cx="9.5" cy="11.5" r="1.2"/><circle cx="14.5" cy="11.5" r="1.2"/><path d="M10 17v-2m4 2v-2"/>',
-            earth: '<path d="M20 3C9 3 3 9 6 17c8 3 14-4 14-14Z"/><path class="icon-cut" d="m4 21 11-11"/>',
-            ice: '<path class="icon-cut" d="M12 2v20M3.5 7l17 10M3.5 17l17-10M9 4.5 12 7l3-2.5M9 19.5l3-2.5 3 2.5"/>',
-            holy: '<circle cx="12" cy="12" r="4"/><path class="icon-cut" d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/>',
-            physical: '<path d="M7 11V6a2 2 0 0 1 4 0v5-7a2 2 0 0 1 4 0v7-5a2 2 0 0 1 4 0v9l-4 6H9l-5-8a2 2 0 0 1 3-2Z"/>',
-        };
-        return symbols[element] || symbols.physical;
-    }
-
-    function getElementIcon(element, variant = 'plain') {
-        const color = elementColors[element] || elementColors.physical;
-        const symbol = getElementSymbol(element);
-        if (variant === 'shield') {
-            return `<svg class="icon-element icon-shield" style="--icon-color:${color}" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-base" d="M12 2.5 4 5.8v6c0 4.2 3.8 7.3 8 9.4 4.2-2.1 8-5.2 8-9.4v-6l-8-3.3Z"/><g transform="translate(6 6) scale(.5)">${symbol}</g></svg>`;
-        }
-        return `<svg class="icon-element" style="--icon-color:${color}" viewBox="0 0 24 24" aria-hidden="true">${symbol}</svg>`;
-    }
-
-    document.querySelectorAll('.ac-family').forEach((family) => {
-        family.open = true;
-        family.querySelector('summary')?.addEventListener('click', (event) => event.preventDefault());
-        family.querySelectorAll('.ac-element-name[data-element]').forEach((label) => {
-            const icon = document.createElement('span');
-            icon.className = 'ac-element-icon';
-            icon.innerHTML = label.dataset.element === 'death'
-                ? craftAttributeSvgIcons.deathAttack
-                : getElementIcon(label.dataset.element);
-            label.prepend(icon);
-        });
-    });
-
-    function getMagicElementIcon(element) {
-        return `<span class="icon-magic-up">${getElementIcon(element)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5"/></svg></span>`;
-    }
-
-    function getCraftAttributeIcon(label, value) {
-        const element = getElementName(`${label} ${value}`);
-        if (/prote/i.test(label)) return element ? getElementIcon(element, 'shield') : craftAttributeSvgIcons.shield;
-        if (/magic level/i.test(label) && element) return getMagicElementIcon(element);
-        if (/ataque/i.test(label) && element === 'death') return craftAttributeSvgIcons.deathAttack;
-        if ((/ataque|bond/i.test(label) || element) && element) return getElementIcon(element);
-        if (/defesa|shield|dodge/i.test(label)) return craftAttributeSvgIcons.shield;
-        if (/life leech/i.test(label)) return craftAttributeSvgIcons.life;
-        if (/mana leech/i.test(label)) return craftAttributeSvgIcons.mana;
-        if (/critical|hit|fatal/i.test(label)) return craftAttributeSvgIcons.target;
-        if (/alcance|momentum/i.test(label)) return craftAttributeSvgIcons.range;
-        if (/magic|mantra|transcendence/i.test(label)) return craftAttributeSvgIcons.magic;
-        return craftAttributeSvgIcons.weapon;
-    }
-
-    document.querySelectorAll('.cv-attributes > div').forEach((attribute) => {
-        const label = attribute.querySelector('dt');
-        const value = attribute.querySelector('dd');
-        if (!label || !value || label.querySelector('.cv-attribute-icon')) return;
-
-        const icon = document.createElement('span');
-        icon.className = 'cv-attribute-icon';
-        icon.innerHTML = getCraftAttributeIcon(label.textContent.trim(), value.textContent.trim());
-        label.prepend(icon);
-    });
-
-    document.querySelectorAll('#atributos-trinkets .ct-comparison tbody th[scope="row"]').forEach((label) => {
-        if (label.querySelector('.cv-attribute-icon')) return;
-        const text = label.textContent.trim();
-        const values = [...label.parentElement.querySelectorAll('td')].map((cell) => cell.textContent.trim()).join(' ');
-        const wrapper = document.createElement('span');
-        wrapper.className = 'ct-attribute-label';
-        const icon = document.createElement('span');
-        icon.className = 'cv-attribute-icon';
-        icon.innerHTML = getCraftAttributeIcon(text, values);
-        const name = document.createElement('span');
-        name.textContent = text;
-        wrapper.append(icon, name);
-        label.replaceChildren(wrapper);
-    });
-
-    const trinketVocationSprites = {
-        monk: ['monk-v1.gif', 'monk-v2.gif', 'monk-v3.gif'],
-        knight: ['knight-v1.gif', 'knight-v2.gif', 'knight-v3.gif'],
-        paladin: ['paladin-v1.gif', 'paladin-v2.gif', 'paladin-v3.gif'],
-        sorcerer: ['sorcerer-v1.gif', 'sorcerer-v2.gif', 'sorcerer-v3.gif'],
-        druid: ['druid-v1.gif', 'druid-v2.gif', 'druid-v3.gif'],
-    };
-
-    Object.entries(trinketVocationSprites).forEach(([vocation, sprites]) => {
-        const summary = document.querySelector(`#trinket-${vocation} > summary`);
-        const version = summary?.querySelector('.ct-version-tag');
-        if (!summary || !version || summary.querySelector('.ct-trinket-sprites')) return;
-        const group = document.createElement('span');
-        group.className = `ct-trinket-sprites ct-trinket-sprites--${vocation}`;
-        group.setAttribute('aria-label', `Trinkets ${vocation} v1, v2 e v3`);
-        sprites.forEach((sprite, index) => {
-            const item = document.createElement('span');
-            item.className = 'ct-trinket-version';
-            const label = document.createElement('small');
-            label.textContent = `v${index + 1}`;
-            const image = document.createElement('img');
-            image.src = `assets/media/trinket-craft/vocations/${sprite}`;
-            image.alt = `Trinket ${vocation} v${index + 1}`;
-            image.width = 44;
-            image.height = 44;
-            image.loading = 'lazy';
-            item.append(label, image);
-            group.append(item);
-        });
-        summary.insertBefore(group, version);
-    });
-
-    const ancientWeaponImages = {
-        'Ancient Void Razor': 'ancient-void-razor.gif',
-        'Ancient Void Hatchet': 'ancient-void-hatchet.gif',
-        'Ancient Void Battleaxe': 'ancient-void-battleaxe.gif',
-        'Ancient Void Cudgel': 'ancient-void-cudgel.gif',
-        'Ancient Void Bludgeon': 'ancient-void-bludgeon.gif',
-        'Ancient Void Bow': 'ancient-void-bow.gif',
-        'Ancient Void Crossbow': 'ancient-void-crossbow.gif',
-        'Ancient Void Rod': 'ancient-void-rod.gif',
-        'Ancient Void Coil': 'ancient-void-coil.gif',
-        'Ancient Void Claws': 'ancient-void-claws.gif',
-    };
-
-    document.querySelectorAll('.cv-weapon > header').forEach((header) => {
-        const title = header.querySelector('h4');
-        const filename = title ? ancientWeaponImages[title.textContent.trim()] : '';
-        if (!filename || header.querySelector('.cv-weapon-image')) return;
-
-        const image = document.createElement('img');
-        image.className = 'cv-weapon-image';
-        image.src = `assets/media/craft-progression/ancient-items/${filename}`;
-        image.alt = '';
-        image.width = 56;
-        image.height = 56;
-        image.loading = 'lazy';
-        header.append(image);
-    });
-
-    function getAncientWeaponIcon(name) {
-        let shape = '<path d="m7 19 10-14 2 2L9 21H5l2-2Z"/><path class="weapon-gold" d="m14 6 3-3 4 4-3 3-4-4ZM5 17l4 4-2 1-4-4 2-1Z"/>';
-        if (/hatchet/i.test(name)) shape = '<path d="M7 21 16 4"/><path class="weapon-gold" d="M13 4c3-2 7-1 9 2l-4 6-7-4 2-4Z"/><path d="m9 12 5 3"/>';
-        if (/battleaxe/i.test(name)) shape = '<path d="M12 22V7"/><path class="weapon-gold" d="M12 5C8 1 3 3 2 7l5 4 5-4 5 4 5-4c-1-4-6-6-10-2Z"/>';
-        if (/cudgel/i.test(name)) shape = '<path d="m6 21 9-11"/><path class="weapon-gold" d="m12 5 5-3 5 5-3 5-7-7Z"/><circle cx="17" cy="7" r="2"/>';
-        if (/bludgeon/i.test(name)) shape = '<path d="m7 21 9-12"/><path class="weapon-gold" d="m12 3 7-1 3 6-5 5-6-5 1-5Z"/><path d="m14 5 5 4"/>';
-        if (/crossbow/i.test(name)) shape = '<path d="m5 19 12-12M8 8c4-4 9-3 13 1l-4 4M4 7c4 0 8 3 9 7"/><path class="weapon-gold" d="m12 11 4 4-2 2-4-4 2-2Z"/>';
-        else if (/bow/i.test(name)) shape = '<path d="M19 3C9 5 5 11 6 21M19 3c2 8-3 15-13 18M6 21 19 3"/><path class="weapon-gold" d="m10 15 7-1-3 6-4-5Z"/>';
-        if (/rod/i.test(name)) shape = '<path d="M7 22 15 7"/><path class="weapon-gold" d="M13 7c-2-4 2-7 6-5l3 4-4 4-5-3Z"/><circle cx="18" cy="5" r="2"/>';
-        if (/coil/i.test(name)) shape = '<path d="M7 22 15 8"/><path class="weapon-gold" d="M12 7c1-6 8-7 10-2-1 5-5 7-10 2Z"/><path d="M15 5c2-2 4-1 5 1"/>';
-        if (/claws/i.test(name)) shape = '<path class="weapon-gold" d="M4 17 7 4l3 8L14 2l1 10 5-7-2 13-6 4-8-5Z"/><path d="m7 13 5 9m1-10-1 10m5-9-5 9"/>';
-        return `<svg viewBox="0 0 24 24" aria-hidden="true">${shape}</svg>`;
-    }
-
-    // Preserve ingredient links and quantities when decorating the newer recipe lists.
-    document.querySelectorAll('.craft-progression-page :is(.cv-materials, .ct-recipes ul) > li > :is(span, a)').forEach((label) => {
-        if (label.querySelector('img')) return;
-        const source = getCraftMaterialIcon(label.textContent);
-        if (!source) return;
-        const icon = document.createElement('img');
-        icon.src = source;
-        icon.alt = '';
-        icon.width = 24;
-        icon.height = 24;
-        icon.loading = 'lazy';
-        icon.className = 'craft-ingredient-icon';
-        const text = document.createElement('span');
-        while (label.firstChild) text.append(label.firstChild);
-        label.classList.add('craft-ingredient-label');
-        label.append(icon, text);
-    });
-
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-            setDrawer(false);
-            closeImageLightbox();
+            toast('Não foi possível copiar. Selecione o comando manualmente.', 'alert');
         }
     });
+    const text = document.createElement('span');
+    text.className = 'command-desc';
+    text.textContent = description;
+    item.classList.add('command-item');
+    item.replaceChildren(chip, text);
+});
 
-    document.querySelectorAll('[data-section-toggle]').forEach((button) => {
-        button.addEventListener('click', () => {
-            const section = button.closest('.menu-section');
-            if (section) section.classList.toggle('is-open');
-        });
+// Seções recolhíveis genéricas: [data-section-toggle] dentro de .menu-section ----------
+$$('[data-section-toggle]').forEach((button) => {
+    button.addEventListener('click', () => button.closest('.menu-section')?.classList.toggle('is-open'));
+});
+
+// Carrossel: [data-carousel] com track, setas e pontos ---------------------------------
+$$('[data-carousel]').forEach((carousel) => {
+    const track = $('[data-carousel-track]', carousel);
+    const slides = track ? Array.from(track.children) : [];
+    const dots = $$('[data-carousel-dot]', carousel);
+    if (!track || !slides.length) return;
+    let current = 0;
+    track.style.width = `${slides.length * 100}%`;
+    slides.forEach((slide) => {
+        slide.style.flexBasis = `${100 / slides.length}%`;
+        slide.style.width = `${100 / slides.length}%`;
     });
-
-    document.querySelectorAll('[data-filter-input]').forEach((input) => {
-        const panel = input.closest('.tool-panel');
-        const scope = panel ? panel.nextElementSibling : document.querySelector('[data-filter-scope]');
-        if (!scope) return;
-
-        input.addEventListener('input', () => {
-            const query = input.value.trim().toLowerCase();
-            scope.querySelectorAll('[data-filter-row]').forEach((row) => {
-                const text = (row.getAttribute('data-filter-text') || row.textContent || '').toLowerCase();
-                row.classList.toggle('is-hidden', query !== '' && !text.includes(query));
-            });
-        });
-    });
-
-    const lightboxTriggers = document.querySelectorAll('[data-image-lightbox]');
-    let imageLightbox = null;
-    let imageLightboxImage = null;
-    let imageLightboxCloseButton = null;
-    let lastLightboxTrigger = null;
-    let previousBodyOverflow = '';
-
-    function closeImageLightbox() {
-        if (!imageLightbox || imageLightbox.hidden) return;
-        imageLightbox.hidden = true;
-        imageLightboxImage.removeAttribute('src');
-        imageLightboxImage.removeAttribute('alt');
-        document.body.style.overflow = previousBodyOverflow;
-
-        if (lastLightboxTrigger) {
-            lastLightboxTrigger.focus();
-            lastLightboxTrigger = null;
-        }
-    }
-
-    if (lightboxTriggers.length > 0) {
-        imageLightbox = document.createElement('div');
-        imageLightbox.className = 'image-lightbox';
-        imageLightbox.hidden = true;
-        imageLightbox.setAttribute('role', 'dialog');
-        imageLightbox.setAttribute('aria-modal', 'true');
-        imageLightbox.setAttribute('aria-label', 'Imagem ampliada');
-        imageLightbox.innerHTML = `
-            <button class="image-lightbox-backdrop" type="button" data-image-lightbox-close aria-label="Fechar imagem ampliada"></button>
-            <div class="image-lightbox-panel">
-                <button class="image-lightbox-close" type="button" data-image-lightbox-close aria-label="Fechar imagem ampliada">
-                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                </button>
-                <img alt="">
-            </div>
-        `;
-
-        document.body.appendChild(imageLightbox);
-        imageLightboxImage = imageLightbox.querySelector('img');
-        imageLightboxCloseButton = imageLightbox.querySelector('.image-lightbox-close');
-
-        imageLightbox.querySelectorAll('[data-image-lightbox-close]').forEach((button) => {
-            button.addEventListener('click', closeImageLightbox);
-        });
-
-        lightboxTriggers.forEach((trigger) => {
-            trigger.addEventListener('click', () => {
-                const triggerImage = trigger.querySelector('img');
-                const imageSrc = trigger.getAttribute('data-image-lightbox') || triggerImage?.currentSrc || triggerImage?.src;
-                const imageAlt = trigger.getAttribute('data-image-lightbox-alt') || triggerImage?.alt || 'Imagem ampliada';
-                if (!imageSrc || !imageLightboxImage) return;
-
-                lastLightboxTrigger = trigger;
-                previousBodyOverflow = document.body.style.overflow;
-                imageLightboxImage.src = imageSrc;
-                imageLightboxImage.alt = imageAlt;
-                imageLightbox.hidden = false;
-                document.body.style.overflow = 'hidden';
-                imageLightboxCloseButton.focus();
-            });
-        });
-    }
-
-    document.querySelectorAll('[data-command-list] li').forEach((item) => {
-        const separatorIndex = item.textContent.indexOf(' - ');
-        if (separatorIndex < 0) return;
-
-        const command = item.textContent.slice(0, separatorIndex).trim();
-        const description = item.textContent.slice(separatorIndex + 3).trim();
-        item.replaceChildren();
-
-        const commandElement = document.createElement('code');
-        commandElement.textContent = command;
-        const separator = document.createElement('span');
-        separator.className = 'command-separator';
-        separator.textContent = ' - ';
-        const descriptionElement = document.createElement('span');
-        descriptionElement.textContent = description;
-        item.append(commandElement, separator, descriptionElement);
-    });
-
-    document.querySelectorAll('[data-carousel]').forEach((carousel) => {
-        const track = carousel.querySelector('[data-carousel-track]');
-        const slides = track ? Array.from(track.children) : [];
-        const previousButton = carousel.querySelector('[data-carousel-prev]');
-        const nextButton = carousel.querySelector('[data-carousel-next]');
-        const dots = Array.from(carousel.querySelectorAll('[data-carousel-dot]'));
-        let currentIndex = 0;
-
-        if (!track || slides.length === 0) return;
-
-        track.style.width = `${slides.length * 100}%`;
-        slides.forEach((slide) => {
-            const slideWidth = `${100 / slides.length}%`;
-            slide.style.flexBasis = slideWidth;
-            slide.style.width = slideWidth;
-        });
-
-        function showSlide(index) {
-            currentIndex = (index + slides.length) % slides.length;
-            track.style.transform = `translateX(-${currentIndex * (100 / slides.length)}%)`;
-
-            slides.forEach((slide, slideIndex) => {
-                slide.setAttribute('aria-hidden', slideIndex === currentIndex ? 'false' : 'true');
-            });
-
-            dots.forEach((dot, dotIndex) => {
-                const isActive = dotIndex === currentIndex;
-                dot.classList.toggle('is-active', isActive);
-                dot.setAttribute('aria-current', isActive ? 'true' : 'false');
-            });
-        }
-
-        previousButton?.addEventListener('click', () => showSlide(currentIndex - 1));
-        nextButton?.addEventListener('click', () => showSlide(currentIndex + 1));
-
+    const show = (index) => {
+        current = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${current * (100 / slides.length)}%)`;
+        slides.forEach((slide, slideIndex) => slide.setAttribute('aria-hidden', String(slideIndex !== current)));
         dots.forEach((dot, dotIndex) => {
-            dot.addEventListener('click', () => showSlide(dotIndex));
+            dot.classList.toggle('is-active', dotIndex === current);
+            dot.setAttribute('aria-current', String(dotIndex === current));
         });
-
-        carousel.addEventListener('keydown', (event) => {
-            if (event.key === 'ArrowLeft') {
-                event.preventDefault();
-                showSlide(currentIndex - 1);
-            }
-
-            if (event.key === 'ArrowRight') {
-                event.preventDefault();
-                showSlide(currentIndex + 1);
-            }
-        });
-
-        showSlide(0);
+    };
+    $('[data-carousel-prev]', carousel)?.addEventListener('click', () => show(current - 1));
+    $('[data-carousel-next]', carousel)?.addEventListener('click', () => show(current + 1));
+    dots.forEach((dot, dotIndex) => dot.addEventListener('click', () => show(dotIndex)));
+    carousel.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') show(current - 1);
+        if (event.key === 'ArrowRight') show(current + 1);
     });
+    show(0);
+});
+
+/* ---- src/scripts/70-home.js ---- */
+// Página inicial: destaque da última atualização do Discord.
+
+const latestUpdate = $('[data-latest-update]');
+
+/** "02 dez" no fuso do navegador. */
+function formatShortDate(date) {
+    const parts = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short' }).formatToParts(date);
+    const day = parts.find((part) => part.type === 'day')?.value || '';
+    const month = (parts.find((part) => part.type === 'month')?.value || '').replace('.', '');
+    return `${day} ${month}`;
+}
+if (latestUpdate) {
+    document.addEventListener('avalorium:changelog', (event) => {
+        const { latest, unread } = event.detail;
+        const date = new Date(latest.timestamp);
+        const title = String(latest.title || 'Nova atualização')
+            .replace(/\p{Extended_Pictographic}️?/gu, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+        $('[data-latest-update-date]', latestUpdate).textContent = Number.isNaN(date.getTime())
+            ? 'Recente'
+            : formatShortDate(date);
+        // Rótulo curto e estável; o título completo fica na dica do botão.
+        $('[data-latest-update-title]', latestUpdate).textContent = unread ? 'nova atualização' : 'última atualização';
+        $('button', latestUpdate)?.setAttribute('title', `${title} — ver changelog`);
+        latestUpdate.classList.toggle('is-unread', unread);
+        latestUpdate.hidden = false;
+    });
+}
+
+const guideCount = $('[data-guide-count]');
+if (guideCount) guideCount.textContent = String(allPages.length);
+
+// Cards de sistemas com inclinação 3D que segue o cursor (só mouse; respeita movimento reduzido).
+const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion.matches;
+if (canTilt) {
+    $$('.system-tile').forEach((tile) => {
+        let frame = 0;
+        tile.addEventListener('pointermove', (event) => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                const rect = tile.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width;
+                const y = (event.clientY - rect.top) / rect.height;
+                tile.style.setProperty('--rx', `${((0.5 - y) * 16).toFixed(2)}deg`);
+                tile.style.setProperty('--ry', `${((x - 0.5) * 18).toFixed(2)}deg`);
+                tile.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+                tile.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+                tile.classList.add('is-tilting');
+            });
+        });
+        tile.addEventListener('pointerleave', () => {
+            cancelAnimationFrame(frame);
+            tile.classList.remove('is-tilting');
+            ['--rx', '--ry', '--mx', '--my'].forEach((name) => tile.style.removeProperty(name));
+        });
+    });
+}
+
 })();

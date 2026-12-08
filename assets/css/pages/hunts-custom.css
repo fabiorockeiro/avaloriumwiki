@@ -1,0 +1,61 @@
+/* Hunts custom: índice (hunts-custom.html) e páginas individuais. Complementa content-guides.css. */
+
+.hc-guide { min-width: 0; }
+
+.hc-guide .hc-single-hero { display: grid; grid-template-columns: minmax(0, 1fr) 128px; align-items: center; gap: 24px; }
+.hc-single-hero > img { display: block; width: 128px; height: 128px; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .55)); }
+.hc-single-hero .lead { margin-bottom: 14px; }
+.hc-hero-facts { display: flex; flex-wrap: wrap; gap: 6px; }
+.hc-hero-facts span { padding: 4px 10px; border: 1px solid rgba(215, 175, 97, .35); background: rgba(215, 175, 97, .08); color: var(--muted); font-size: 12px; }
+.hc-hero-facts strong { margin-left: 3px; }
+
+/* Cards do índice: mesmo estilo das listas da home */
+.hc-hunt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.hc-hunt-card {
+    --c: 12px;
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) 18px;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    min-height: 112px;
+    padding: 14px 16px;
+    clip-path: var(--chamfer);
+    border: 1px solid transparent;
+    background:
+        linear-gradient(90deg, #0e1626, #0b111d) padding-box,
+        linear-gradient(120deg, var(--line-strong), var(--line-soft)) border-box;
+    color: var(--muted) !important;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s var(--ease-out);
+}
+.hc-hunt-card:hover,
+.hc-hunt-card:focus-visible {
+    background:
+        linear-gradient(90deg, rgba(67, 217, 255, .1), #0d1524) padding-box,
+        linear-gradient(120deg, rgba(67, 217, 255, .7), var(--line-soft)) border-box;
+    transform: translateY(-2px);
+}
+.hc-hunt-card > img { width: 76px; height: 76px; object-fit: contain; image-rendering: pixelated; }
+.hc-hunt-card-body { display: grid; gap: 5px; min-width: 0; font-size: 12.5px; line-height: 1.5; }
+.hc-hunt-card-body > strong { color: var(--text); font-size: 15.5px; line-height: 1.3; }
+.hc-hunt-meta { color: var(--cyan); font-size: 11.5px; font-weight: 700; }
+.hc-hunt-arrow { align-self: start; color: var(--soft); font-size: 18px; transition: color .2s ease; }
+.hc-hunt-card:hover .hc-hunt-arrow { color: var(--cyan); }
+
+.hc-guide .hc-method { border-left: 3px solid var(--cyan); }
+.hc-guide .hc-method h2 { margin-top: 0; }
+.hc-guide .hc-method .note { margin-bottom: 0; }
+
+@media (max-width: 800px) {
+    .hc-hunt-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+    .hc-guide .hc-single-hero { grid-template-columns: minmax(0, 1fr); }
+    .hc-single-hero > img { grid-row: 1; width: 96px; height: 96px; }
+}
+@media (max-width: 440px) {
+    .hc-hunt-card { grid-template-columns: 60px minmax(0, 1fr) 14px; gap: 11px; min-height: 96px; padding: 12px; }
+    .hc-hunt-card > img { width: 60px; height: 60px; }
+    .hc-hunt-card-body > strong { font-size: 14px; }
+}

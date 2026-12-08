@@ -1,0 +1,259 @@
+/* Guias de conteúdo: hunts custom, Draeven, Castle War e Taints.
+   Usa os tokens globais (src/styles/01-tokens.css) para ficar idêntico às demais páginas. */
+
+.content-guide {
+    --guide-panel: var(--surface);
+    --guide-line: var(--line);
+    --guide-text: #d6deea;
+    --guide-muted: var(--muted);
+    margin: 8px 0 48px;
+    color: var(--guide-text);
+    font: 400 15px/1.65 var(--font-ui);
+}
+.content-guide * { box-sizing: border-box; }
+
+/* Tipografia */
+.content-guide h1,
+.content-guide h2,
+.content-guide h3 { color: var(--gold-2); line-height: 1.25; }
+.content-guide h1 { margin: 6px 0 12px; font: 700 clamp(28px, 2.4vw + 6px, 40px)/1.15 var(--font-display); }
+.content-guide h2 { margin: 28px 0 12px; font: 700 clamp(21px, 1.2vw + 10px, 26px)/1.25 var(--font-display); }
+.content-guide h3 { margin: 22px 0 10px; font-size: 17px; }
+.content-guide h4 { margin: 18px 0 8px; font-size: 15px; }
+.content-guide p { max-width: 90ch; margin: 8px 0 14px; color: var(--guide-text); }
+.content-guide strong,
+.content-guide b { color: var(--gold-2); }
+.content-guide ul,
+.content-guide ol { margin: 8px 0 16px; padding-left: 20px; }
+.content-guide li { margin: 5px 0; }
+.content-guide a { color: var(--cyan); }
+.content-guide a:hover { color: var(--cyan-2); }
+.content-guide section[id],
+.content-guide article[id] { scroll-margin-top: calc(var(--topbar) + 70px); }
+
+/* Tabelas */
+.content-guide .guide-table-scroll { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--line); }
+.content-guide table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 13.5px; line-height: 1.5; }
+.content-guide th,
+.content-guide td { padding: 9px 12px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; }
+.content-guide th {
+    background: var(--surface-3);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.content-guide tr:nth-child(even) td { background: rgba(255, 255, 255, .02); }
+.content-guide tbody tr:hover td { background: rgba(67, 217, 255, .05); }
+.content-guide tr:last-child td { border-bottom: 0; }
+
+/* Caixas */
+.content-guide .note,
+.content-guide .card {
+    margin: 14px 0;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+}
+.content-guide .note { border-left: 3px solid var(--cyan); }
+.content-guide .kicker,
+.content-guide .tag { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.content-guide .lead { max-width: 78ch; color: #c5d1df; font-size: 15.5px; }
+
+/* Herói: mesmo visual do .article-hero das outras páginas */
+.content-guide .guide-hero,
+.content-guide .hero {
+    --c: 18px;
+    padding: clamp(20px, 2.4vw, 34px) clamp(20px, 3vw, 40px);
+    clip-path: var(--chamfer);
+    border: 1px solid var(--line);
+    border-bottom: 2px solid var(--gold);
+    background:
+        radial-gradient(ellipse at 95% 10%, rgba(67, 217, 255, .1), transparent 60%),
+        linear-gradient(180deg, var(--surface-2), var(--surface));
+}
+.content-guide .guide-hero p,
+.content-guide .hero p { max-width: 78ch; }
+.content-guide .guide-hero img {
+    float: right;
+    max-width: 140px;
+    max-height: 140px;
+    margin: 0 0 12px 24px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .55));
+}
+
+/* Índice da página */
+.content-guide .hc-toc,
+.content-guide nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; padding: 0; }
+.content-guide .hc-toc a,
+.content-guide nav a {
+    display: inline-block;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
+}
+.content-guide .hc-toc a:hover,
+.content-guide nav a:hover,
+.content-guide nav a[aria-current] { border-color: var(--cyan); background: rgba(67, 217, 255, .08); color: var(--cyan-2); }
+
+/* Hunts */
+.hc-guide > section:not(.hero) {
+    --c: 14px;
+    margin: 26px 0;
+    padding: clamp(16px, 2vw, 24px);
+    clip-path: var(--chamfer);
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, #0f1828, #0a101b);
+}
+.hc-guide > section.hunt { border-top: 2px solid var(--gold); }
+.hc-guide .creature {
+    overflow: hidden;
+    margin: 16px 0;
+    padding: clamp(14px, 1.6vw, 20px);
+    border: 1px solid var(--line);
+    background: rgba(5, 8, 14, .55);
+}
+.hc-guide .creature header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+.hc-guide .creature header h3 { margin: 0; color: var(--gold-2); }
+.hc-guide .creature header .tag { padding: 3px 8px; border: 1px solid var(--line-strong); }
+/* Mesma largura da coluna de resistências do .split (0,7 de 2,0 frações, menos o gap),
+   para a imagem alinhar com a lista de elementos abaixo dela. */
+.hc-guide .creature-clip {
+    float: right;
+    overflow: hidden;
+    width: max(200px, calc((100% - 20px) * .35));
+    margin: 0 0 14px 20px;
+    border: 1px solid var(--line);
+    background: #050b13;
+}
+.hc-guide .creature-clip img { display: block; width: 100%; height: auto; }
+.hc-guide .stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
+.hc-guide .stat { min-width: 104px; padding: 7px 11px; border: 1px solid var(--line); background: var(--surface-3); }
+.hc-guide .stat span { display: block; color: var(--muted); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+.hc-guide .stat strong { display: block; color: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+.hc-guide .split { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(200px, .7fr); gap: 20px; clear: both; }
+.hc-guide .elem { display: flex; justify-content: space-between; gap: 14px; padding: 5px 0; border-bottom: 1px solid var(--line-soft); font-variant-numeric: tabular-nums; }
+.hc-guide .elem .neg { color: #6ee0aa; }
+.hc-guide .elem .pos { color: #f2a47c; }
+.hc-guide .clean { padding-left: 18px; }
+
+/* Castle War e Taints */
+.cw-guide > h2,
+.taints-guide > section { padding-top: 14px; border-top: 1px solid var(--line); }
+.cw-guide > h2 { margin-top: 30px; }
+.cw-guide > h3 { color: var(--cyan); }
+.cw-guide .cw-hero-icon { width: 140px; }
+.taints-guide > h1 { margin-top: 0; }
+.taints-guide > section { margin-top: 26px; }
+.taints-guide .taint-icon { width: 28px; height: 28px; margin-right: 10px; vertical-align: middle; object-fit: contain; image-rendering: pixelated; }
+.taints-guide .taints-npc { max-width: 550px; margin: 18px 0 24px; padding: 10px; border: 1px solid var(--line); background: #070c15; }
+.taints-guide .taints-npc img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.taints-guide .taints-npc figcaption { padding-top: 8px; color: var(--muted); font-size: 12px; }
+
+/* Draeven */
+.draeven-guide > section {
+    --c: 14px;
+    margin: 24px 0;
+    padding: clamp(16px, 2vw, 24px);
+    clip-path: var(--chamfer);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--gold);
+    background: linear-gradient(180deg, #0f1828, #0a101b);
+}
+.draeven-guide > section h2 { margin-top: 0; }
+.draeven-guide .card h3 { margin-top: 0; }
+.draeven-guide .card ul { margin-bottom: 0; }
+.draeven-guide .draeven-room { max-width: 900px; margin: 20px 0; padding: 10px; border: 1px solid var(--line); background: #070c15; }
+.draeven-guide .draeven-room img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.draeven-guide .draeven-room figcaption { padding: 8px 2px 2px; color: var(--muted); font-size: 12px; }
+
+@media (max-width: 700px) {
+    .content-guide .guide-hero img { float: none; display: block; max-width: 110px; margin: 0 auto 14px; }
+    .hc-guide > section:not(.hero) { padding: 14px; }
+    .hc-guide .creature-clip { float: none; width: 100%; max-width: 400px; margin: 0 0 14px; }
+    .hc-guide .split { grid-template-columns: 1fr; }
+}
+
+/* Avisos e passo a passo (hunts) */
+.hc-callout {
+    margin: 14px 0 18px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
+    background: rgba(215, 175, 97, .06);
+    color: var(--guide-text);
+}
+.hc-callout--ok { border-left-color: var(--green); background: rgba(104, 215, 160, .07); }
+.hc-callout--ok strong { color: #8ee8b9; }
+.hc-access {
+    margin: 18px 0 22px;
+    padding: clamp(14px, 1.6vw, 20px);
+    border: 1px solid var(--line);
+    background: rgba(5, 8, 14, .55);
+}
+.hc-access h3 { margin-top: 0; }
+.hc-steps { display: grid; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.hc-steps li {
+    position: relative;
+    margin: 0;
+    padding: 2px 0 2px 46px;
+    counter-increment: step;
+}
+.hc-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(215, 175, 97, .45);
+    background: rgba(215, 175, 97, .1);
+    color: var(--gold-2);
+    font: 700 14px/1 var(--font-display);
+}
+.hc-steps li + li::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: -10px;
+    width: 1px;
+    height: 10px;
+    background: rgba(215, 175, 97, .35);
+}
+.hc-steps strong { display: block; margin-bottom: 2px; }
+
+/* Criatura em duas colunas (desktop): esquerda = atributos + dano; direita = imagem + resistências.
+   O texto de dano sobe logo abaixo dos atributos, sem vão ao lado da imagem. */
+@media (min-width: 701px) {
+    .hc-guide .creature:has(> .creature-clip) {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(200px, .7fr);
+        grid-template-rows: auto auto auto 1fr auto;
+        column-gap: 20px;
+        align-items: start;
+    }
+    .hc-guide .creature:has(> .creature-clip) > * { grid-column: 1 / -1; }
+    .hc-guide .creature:has(> .creature-clip) > .creature-clip {
+        grid-column: 2;
+        grid-row: 2 / span 2;
+        float: none;
+        width: auto;
+        margin: 0 0 14px;
+    }
+    .hc-guide .creature:has(> .creature-clip) > .stats { grid-column: 1; grid-row: 2; margin-top: 0; }
+    .hc-guide .creature:has(> .creature-clip) > .split { display: contents; }
+    .hc-guide .creature:has(> .creature-clip) > .split > div:first-child { grid-column: 1; grid-row: 3 / span 2; }
+    .hc-guide .creature:has(> .creature-clip) > .split > div:last-child { grid-column: 2; grid-row: 4; }
+    .hc-guide .creature:has(> .creature-clip) > .guide-table-scroll { grid-row: 5; }
+}

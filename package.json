@@ -1,0 +1,19 @@
+{
+  "name": "avalorium-wiki",
+  "private": true,
+  "description": "Wiki estática do Avalorium OT (GitHub Pages).",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "media": "node scripts/optimize-media.mjs",
+    "validate": "node scripts/validate-wiki.mjs",
+    "check": "node scripts/build.mjs --check && node scripts/validate-wiki.mjs",
+    "dev": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

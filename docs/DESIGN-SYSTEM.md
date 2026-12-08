@@ -29,7 +29,10 @@ Três ideias orientam a linguagem:
 | Dourado | `#d7af61` | Navegação e prestígio |
 | Dourado claro | `#ffe3a2` | Destaques importantes |
 | Verde | `#68d7a0` | Estado online |
-| Corte padrão | `18px` | Geometria dos painéis |
+| Corte padrão | `--chamfer` com `--c: 18px` | Geometria dos painéis (`clip-path`) |
+
+Os tokens ficam em `src/styles/01-tokens.css`. Use as variáveis (`--gold`, `--cyan`, `--line`,
+`--surface`, `--ease-out`…) em vez de repetir valores.
 
 ## Tipografia
 
@@ -37,41 +40,54 @@ Três ideias orientam a linguagem:
 - **Inter:** navegação, descrições, tabelas e interface.
 - Microtextos usam caixa alta e tracking amplo para criar sensação de arquivo técnico.
 
-## Componentes reconstruídos
+## Componentes
 
-- **Command bar:** topbar translúcida, busca central, status online e atalhos minimalistas.
-- **Knowledge directory:** menu lateral linear, sem caixas independentes; seção ativa usa trilho ciano.
+- **Cabeçalho:** barra translúcida com logo, busca (abre a paleta), jogadores online, redes e CTAs
+  Download/Doar. Abaixo, o menu principal com painéis suspensos; o de Sistemas é um mega menu em
+  três colunas. A seção atual fica marcada com um sublinhado ciano.
+- **Paleta de comandos (Ctrl+K ou "/"):** busca instantânea com resultados da página atual,
+  páginas vistas recentemente e navegação por teclado.
+- **Atualizações:** botão com ponto azul quando há changelog novo; a janela nunca abre sozinha.
+- **Breadcrumbs e anterior/próximo:** gerados pelo build a partir do `pages.js`.
+- **Home:** hero com o Fenrir, indicadores ao vivo (online, guias, última atualização), grade de
+  sistemas 5 × 4 com brilho por card e listas de guias com atalhos do servidor.
+- **Lista de comandos:** cada comando é um chip que copia ao clicar, com toast de confirmação.
+- **Toasts:** confirmações curtas no canto inferior (`toast(mensagem, ícone)` no JS).
 - **Heroes:** composição panorâmica chanfrada, grid técnico e título em escala editorial.
 - **Cards:** módulos recortados com acentos alternados, sem bordas arredondadas.
 - **Seções:** título com índice visual, linha de progressão e ícone destacado.
 - **Tabelas:** cabeçalho técnico, linhas densas e leitura horizontal preservada.
 - **Hunts:** herdam o sistema base, mas mantêm a cor elemental de cada área.
 - **Galerias e lightbox:** moldura escura, recortes diagonais e foco visível.
-- **Mobile:** drawer próprio, conteúdo em uma coluna e redução controlada da escala tipográfica.
+- **Mobile:** drawer com seções recolhíveis, busca e atalhos; conteúdo em uma coluna.
 - **Progresso de leitura:** linha de 2px no topo que acompanha a página.
+- **Âncoras de títulos:** botão "#" ao passar o mouse em cada título com `id`; copia o link.
+- **Transição entre páginas:** `@view-transition` (Chrome/Edge), desligada com movimento reduzido.
 
 ## Fenrir guardião da página inicial
 
 O personagem é deliberadamente dividido em duas camadas para permitir evolução visual sem recriar a arte inteira:
 
-- `assets/media/brand/fenrir-guardian-clean-v2.png`: raster estático com apenas o lobo e a pedra da testa. Não deve receber colar, pingente ou partículas incorporadas.
+- `assets/media/brand/fenrir-guardian-clean-v2.png` (publicado como `fenrir-guardian.webp` via `npm run media`): raster estático com apenas o lobo e a pedra da testa. Não deve receber colar, pingente ou partículas incorporadas.
 - `index.html` (`.fenrir-collar-magic`): SVG alinhado ao mesmo `viewBox` 1254 × 1254 do PNG. Desenha raios irregulares que envolvem o pescoço, ramificações elétricas conectadas à pedra e o pingente facetado.
 - `.fenrir-ice-particles`: pequenos cristais e estrelas vetoriais com tempos e trajetórias independentes; aparecem, ascendem e desaparecem ao redor do colar.
-- `assets/css/wiki.css`: controla brilho, fluxo, pulsação e intensidade. O Fenrir permanece imóvel; somente energia e partículas são animadas.
+- `src/styles/14-fenrir.css`: controla brilho, fluxo, pulsação e intensidade. O Fenrir permanece imóvel; somente energia e partículas são animadas.
 - `prefers-reduced-motion`: interrompe o fluxo e remove as partículas não essenciais para usuários que solicitam movimento reduzido.
 
 Ao alterar o PNG, preserve canvas, enquadramento e registro 1254 × 1254. Caso contrário, os paths do colar deixarão de coincidir com o pescoço.
 
 ## Arquivos responsáveis
 
-- `assets/css/wiki.css`: tokens, componentes, responsividade e camada de compatibilidade do tema anterior.
-- `assets/js/wiki.js`: identificação do tipo de página e progresso de leitura, além dos comportamentos existentes.
+- `src/styles/*.css`: tokens, componentes e responsividade (geram `assets/css/wiki.css`).
+  `30-legacy-layer.css` guarda o tema anterior numa `@layer` de baixa prioridade.
+- `src/config/icons.mjs`: todos os ícones SVG de interface, usados pelo build e pelo JS.
+- Detalhes em [ARQUITETURA.md](ARQUITETURA.md).
 
 ## Regras para evolução
 
 1. Não introduzir `border-radius` em painéis ou cards; use a geometria chanfrada existente.
 2. Não criar uma nova cor sem vinculá-la a uma função ou tema elemental.
-3. Não duplicar SVG de interface em novos conteúdos; criar componente reutilizável na futura arquitetura.
+3. Não colar SVG de interface no HTML: adicione o ícone em `src/config/icons.mjs` e use `svgIcon()` / `icon()`.
 4. Manter contraste, foco por teclado e alternativa a movimento.
 5. Testar qualquer componente novo em 390px, 768px, 1024px e 1440px.
 6. Preservar a legibilidade de tabelas extensas por rolagem horizontal, sem comprimir dados.

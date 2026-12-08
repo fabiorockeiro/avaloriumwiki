@@ -1,0 +1,57 @@
+/* ========================================================================== */
+/* AVALORIUM CODEX — sistema visual da wiki                                   */
+/* Geometria chanfrada, dourado para navegação/prestígio e ciano para energia */
+/* e interação. Regras completas em docs/DESIGN-SYSTEM.md.                    */
+/* ========================================================================== */
+
+:root {
+    color-scheme: dark;
+
+    /* Superfícies */
+    --bg: #05070d;
+    --bg-2: #090d17;
+    --surface: #0d1320;
+    --surface-2: #111a2a;
+    --surface-3: #172238;
+    --glass: rgba(7, 11, 20, .82);
+    --line: rgba(137, 165, 210, .18);
+    --line-soft: rgba(137, 165, 210, .1);
+    --line-strong: rgba(157, 191, 238, .36);
+
+    /* Texto */
+    --text: #f3f6fb;
+    --muted: #9da9ba;
+    --soft: #68778d;
+
+    /* Cores com função */
+    --cyan: #43d9ff;      /* interação, foco, progresso */
+    --cyan-2: #a6edff;
+    --gold: #d7af61;      /* navegação, prestígio, títulos */
+    --gold-2: #ffe3a2;
+    --ember: #e06d48;     /* alerta, fogo */
+    --green: #68d7a0;     /* online, sucesso */
+    --teal: #4ed7cc;
+    --danger: #ef707a;
+    --gold-gradient: linear-gradient(105deg, #f6d891, #c8974a 58%, #9e7234);
+
+    /* Geometria */
+    --radius: 0;
+    --cut: 18px;
+    --cut-small: 10px;
+    --cut-xs: 7px;
+    --chamfer: polygon(var(--c, 8px) 0, 100% 0, 100% calc(100% - var(--c, 8px)), calc(100% - var(--c, 8px)) 100%, 0 100%, 0 var(--c, 8px));
+
+    /* Profundidade e movimento */
+    --shadow: 0 28px 90px rgba(0, 0, 0, .48);
+    --shadow-pop: 0 24px 64px rgba(0, 0, 0, .6), 0 0 0 1px rgba(157, 191, 238, .08);
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+    --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+
+    /* Layout */
+    --content-max: 1600px;
+    --gutter: clamp(16px, 2.2vw, 40px);
+    --topbar: var(--header-h, 132px);
+    --sidebar: 318px;
+    --font-display: Cinzel, Georgia, serif;
+    --font-ui: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}

@@ -1,0 +1,11 @@
+# Quebras de linha LF em todo o projeto: o build gera hashes (?v=) idênticos no Windows e no GitHub.
+* text=auto eol=lf
+
+*.png binary
+*.gif binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.zip binary
+*.woff2 binary

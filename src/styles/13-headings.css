@@ -1,0 +1,40 @@
+/* Editorial rhythm and headings ------------------------------------------ */
+
+.page-home .section-heading {
+    max-width: 1180px;
+}
+
+.section-heading {
+    position: relative;
+    margin-bottom: 26px;
+    padding: 0 0 18px 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-heading::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 18px;
+    width: 2px;
+    background: linear-gradient(var(--cyan), var(--gold));
+}
+
+.section-heading::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: min(28%, 240px);
+    height: 1px;
+    background: var(--gold);
+}
+
+.section-heading h2,
+.content-section-heading h2 {
+    color: var(--text);
+    font-size: clamp(26px, 2.5vw, 40px);
+    line-height: 1.08;
+    letter-spacing: -.025em;
+}

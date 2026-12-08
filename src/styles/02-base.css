@@ -1,0 +1,152 @@
+/* Hierarquia visual dos capitulos numerados nas paginas de sistemas. */
+.article-content :is(
+    .rs-heading,
+    .ts-heading,
+    .dv-heading,
+    .om-heading,
+    .tb-heading,
+    .forge-copy,
+    .forge-section-title
+) > :first-child:is(span, .eyebrow),
+.article-content .content-section > .eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    font-family: Cinzel, Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0;
+}
+
+.article-content :is(
+    .rs-heading,
+    .ts-heading,
+    .dv-heading,
+    .om-heading,
+    .tb-heading,
+    .forge-copy,
+    .forge-section-title
+) > h2,
+.article-content .content-section > h2 {
+    font-size: 34px;
+    line-height: 1.25;
+    letter-spacing: 0;
+}
+
+@media (max-width: 700px) {
+    .article-content :is(
+        .rs-heading,
+        .ts-heading,
+        .dv-heading,
+        .om-heading,
+        .tb-heading,
+        .forge-copy,
+        .forge-section-title
+    ) > :first-child:is(span, .eyebrow),
+    .article-content .content-section > .eyebrow {
+        font-size: 14px;
+    }
+
+    .article-content :is(
+        .rs-heading,
+        .ts-heading,
+        .dv-heading,
+        .om-heading,
+        .tb-heading,
+        .forge-copy,
+        .forge-section-title
+    ) > h2,
+    .article-content .content-section > h2 {
+        font-size: 28px;
+    }
+}
+
+html {
+    scrollbar-color: var(--gold) #080b12;
+    scroll-padding-top: calc(var(--topbar) + 24px);
+}
+
+body {
+    background:
+        radial-gradient(ellipse 70% 45% at 72% -10%, rgba(44, 105, 190, .2), transparent 70%),
+        linear-gradient(115deg, rgba(18, 31, 54, .3), transparent 34%),
+        #05070d;
+    color: var(--text);
+    letter-spacing: .005em;
+    overflow-x: hidden;
+}
+
+body::before {
+    background:
+        linear-gradient(90deg, #05070d 0%, transparent 20%, transparent 80%, #05070d 100%),
+        linear-gradient(180deg, rgba(5, 7, 13, .45), rgba(5, 7, 13, .94)),
+        url("../media/brand/background.webp") center top / cover fixed no-repeat;
+    opacity: .3;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .24;
+    background-image:
+        linear-gradient(rgba(102, 154, 218, .04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(102, 154, 218, .04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, #000, transparent 78%);
+}
+
+::selection {
+    background: var(--gold);
+    color: #08090d;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #080b12; }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--gold), #8c6a31); border: 3px solid #080b12; }
+
+a,
+button,
+input {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--gold-2);
+    outline-offset: 3px;
+}
+
+code {
+    padding: .12em .45em;
+    border: 1px solid rgba(67, 217, 255, .2);
+    border-radius: 5px;
+    background: rgba(67, 217, 255, .08);
+    color: var(--cyan-2);
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: .92em;
+    overflow-wrap: anywhere;
+}
+
+.reading-progress {
+    --reading-progress: 0;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 600;
+    height: 2px;
+    pointer-events: none;
+    transform: scaleX(var(--reading-progress));
+    transform-origin: left;
+    background: linear-gradient(90deg, var(--cyan), var(--gold-2), var(--gold));
+    box-shadow: 0 0 18px rgba(67, 217, 255, .65);
+}
+
+.skip-link {
+    background: var(--gold-2);
+    color: #090b10;
+    border-radius: 0;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 10px 100%);
+}

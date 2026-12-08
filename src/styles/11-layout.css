@@ -1,0 +1,44 @@
+/* Estrutura da página e breadcrumbs ------------------------------------------ */
+
+html { scroll-padding-top: calc(var(--topbar) + 20px); }
+html.has-overlay { overflow: hidden; }
+
+.wiki-shell {
+    display: block;
+    width: min(100% - 2 * var(--gutter), var(--content-max));
+    max-width: none;
+    margin: 0 auto;
+    padding: 28px 0 72px;
+}
+
+.wiki-main { min-width: 0; }
+
+.breadcrumbs { margin: 0 0 20px; }
+.breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--soft);
+    font: 600 12px/1.4 var(--font-ui);
+}
+.breadcrumbs li { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.breadcrumbs li + li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-top: 1.5px solid rgba(215, 175, 97, .55);
+    border-right: 1.5px solid rgba(215, 175, 97, .55);
+    transform: rotate(45deg);
+    margin-right: 4px;
+}
+.breadcrumbs a { color: var(--muted); transition: color .15s ease; }
+.breadcrumbs a:hover { color: var(--cyan-2); }
+.breadcrumbs [aria-current="page"] { overflow: hidden; color: var(--gold-2); text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 760px) {
+    .wiki-shell { padding: 18px 0 54px; }
+}

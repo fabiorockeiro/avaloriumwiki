@@ -1,0 +1,73 @@
+/* Responsive refinements ------------------------------------------------- */
+
+@media (max-width: 1240px) {
+    :root { --sidebar: 292px; }
+}
+
+@media (max-width: 1020px) {
+    .article-hero { min-height: 240px; }
+}
+
+@media (max-width: 760px) {
+    :root { --cut: 13px; }
+    body::after { background-size: 42px 42px; }
+    .wiki-main,
+    .section-block,
+    .feature-grid { width: 100%; max-width: 100%; min-width: 0; }
+    .home-hero,
+    .article-hero,
+    .page-hero { clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px)); }
+    .home-hero { min-height: 300px; }
+    .home-hero-copy { flex: 0 0 auto; width: 100%; min-width: 0; max-width: 100%; padding: 34px 24px 70px; overflow: hidden; }
+    .home-hero::after { left: 50%; right: auto; width: calc(100% - 44px); line-height: 1.6; }
+    .hero-wordmark { width: 100%; max-width: 100%; height: auto; object-fit: contain; }
+    .hero-account-cta { left: -38px; gap: 10px; max-width: 100%; margin-top: 6px; padding: 11px 20px 12px 24px; }
+    .hero-account-cta-label { font-size: clamp(11px, 3.4vw, 14px); }
+    .hero-account-cta .ui-icon { width: 20px; height: 20px; }
+    .page-hero,
+    .article-hero { padding: 30px 24px; }
+    .article-hero { grid-template-columns: 1fr; gap: 22px; margin-bottom: 34px; }
+    .article-hero-media { display: flex; justify-content: flex-start; }
+    .article-hero-media img { width: 150px; height: 120px; }
+    .page-hero.compact h1,
+    .article-hero h1 { font-size: clamp(32px, 11vw, 48px); }
+    .section-heading,
+    .section-heading h2,
+    .content-section-heading,
+    .content-section-heading h2 { max-width: 100%; min-width: 0; }
+    .section-heading h2,
+    .content-section-heading h2 { font-size: clamp(23px, 7vw, 31px); overflow-wrap: anywhere; word-break: break-word; }
+    .fenrir-stage { right: -4px; bottom: -3px; width: 118px; }
+    .fenrir-ice-particle { filter: url(#fenrir-particle-glow); }
+    .feature-grid { grid-template-columns: 1fr; }
+    .article-card { grid-template-columns: 76px minmax(0, 1fr); min-height: 120px; padding: 14px; }
+    .article-card-thumb { width: 76px; height: 76px; }
+    .article-card-thumb img { width: 58px; height: 58px; }
+    .content-section-heading { grid-template-columns: 40px minmax(0, 1fr); }
+    .content-section-heading > span { width: 40px; height: 40px; }
+    .content-section-heading::after { left: 54px; }
+    .portable-card { grid-template-columns: 72px minmax(0, 1fr); padding: 16px; }
+    .portable-art { width: 72px; height: 72px; }
+    .portable-copy { grid-template-columns: 1fr; }
+    .portable-copy ul { grid-column: 1; grid-row: auto; }
+    .tool-panel { grid-template-columns: 1fr; }
+    .article-nav { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 440px) {
+    .hero-account-cta { left: -30px; }
+    .fenrir-stage { right: -5px; width: 98px; }
+    .article-card-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .search-result { grid-template-columns: 48px minmax(0, 1fr); padding: 14px; }
+    .search-result-icon { width: 42px; height: 42px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .fenrir-collar-magic,
+    .fenrir-collar-rig,
+    .fenrir-collar-lightning-halo,
+    .fenrir-collar-bolt,
+    .fenrir-collar-gem { animation: none !important; }
+    .fenrir-ice-particles { display: none; }
+}

@@ -1,0 +1,33 @@
+/* Data tables ------------------------------------------------------------- */
+
+.table-wrap {
+    border: 0;
+    border-radius: 0;
+    background: #0a0f19;
+    box-shadow: inset 0 0 0 1px var(--line);
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+table { background: rgba(8, 12, 20, .86); }
+
+th,
+td { padding: 14px 16px; border-bottom: 1px solid rgba(137, 165, 210, .1); }
+
+th {
+    color: var(--gold-2);
+    background: linear-gradient(180deg, rgba(27, 43, 67, .9), rgba(17, 27, 43, .9));
+    font-size: 10px;
+    letter-spacing: .12em;
+}
+
+td { color: #aab5c5; }
+tbody tr { transition: background .15s ease; }
+tbody tr:nth-child(even) { background: rgba(110, 145, 190, .025); }
+tbody tr:hover td { background: rgba(67, 217, 255, .045); color: var(--text); }
+
+.reliquary-tier,
+.reliquary-items span,
+.tag-list span {
+    border-radius: 0;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}

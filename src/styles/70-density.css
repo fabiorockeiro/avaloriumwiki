@@ -1,0 +1,80 @@
+/* Densidade de leitura --------------------------------------------------------
+   Padroniza heróis, títulos e espaçamentos de TODAS as páginas para caber mais
+   conteúdo por tela (referência: notebook 1366–1536 × 700–770).
+   O escopo #conteudo dá prioridade sobre o CSS próprio de cada página
+   (assets/css/pages/*.css) sem precisar de !important. */
+
+/* Herói das páginas ---------------------------------------------------------- */
+#conteudo .article-hero,
+#conteudo .content-guide .hero,
+#conteudo .content-guide .guide-hero {
+    min-height: 0;
+    margin-bottom: clamp(16px, 1.8vw, 24px);
+    padding: clamp(20px, 2.2vw, 34px) clamp(20px, 2.8vw, 42px);
+}
+#conteudo .article-hero h1,
+#conteudo .content-guide .hero h1,
+#conteudo .content-guide .guide-hero h1 {
+    margin: 6px 0 10px;
+    font-size: clamp(27px, 1.5vw + 14px, 40px);
+    line-height: 1.12;
+}
+#conteudo .article-hero p,
+#conteudo .content-guide .hero .lead,
+#conteudo .content-guide .guide-hero .lead {
+    font-size: 15px;
+    line-height: 1.6;
+}
+#conteudo .article-hero-media { min-height: 0; }
+#conteudo .article-hero-media img { max-width: 200px; max-height: 136px; }
+#conteudo .article-hero-media::before { max-width: 170px; max-height: 170px; }
+#conteudo .hc-single-hero > img { width: 104px; height: 104px; }
+
+@media (min-width: 761px) {
+    #conteudo .article-hero {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: clamp(16px, 2.4vw, 36px);
+    }
+}
+
+/* Faixas de números logo abaixo do herói */
+#conteudo .he-metrics { margin-top: 0; }
+#conteudo .he-metrics article { padding: 12px 16px; }
+#conteudo .he-metrics strong { font-size: 17px; }
+#conteudo .stat-box strong { font-size: clamp(22px, .6vw + 14px, 26px); }
+#conteudo .gr-health strong { font-size: clamp(28px, 1.2vw + 16px, 36px); }
+
+/* Títulos de seção ----------------------------------------------------------- */
+body:not(.page-home) #conteudo h2:not(.search-group h2, .not-found-suggest h2, .palette h2) {
+    font-size: clamp(21px, .5vw + 16px, 26px);
+    line-height: 1.22;
+}
+#conteudo :is([class*="heading"], [class*="-head"]) h3,
+#conteudo h3.cv-essence-title {
+    font-size: clamp(18px, .35vw + 14px, 22px);
+    line-height: 1.25;
+}
+
+/* Espaço entre seções -------------------------------------------------------- */
+#conteudo .content-section {
+    margin-top: clamp(26px, 2.6vw, 40px);
+    padding-top: clamp(22px, 2.2vw, 30px);
+}
+#conteudo .content-section-heading { margin-bottom: clamp(14px, 1.4vw, 20px); }
+#conteudo nav.system-section-nav { margin-bottom: clamp(18px, 2vw, 26px); }
+
+/* Breadcrumbs mais próximos do herói */
+#conteudo .breadcrumbs { margin-bottom: 12px; }
+
+/* Título do herói em uma linha: a palavra de destaque (<em>) segue na mesma linha */
+#conteudo .article-hero h1 em { display: inline; }
+
+/* Menos espaço entre o cabeçalho e o início da página */
+.wiki-shell { padding-top: 14px; }
+#conteudo .breadcrumbs { margin-top: 0; }
+
+/* Mesma fonte de título em todos os heróis */
+#conteudo .article-hero h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: .01em; }
+@media (max-width: 760px) {
+    #conteudo .he-hero .article-hero-media::before { display: none; }
+}
