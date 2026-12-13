@@ -18,7 +18,7 @@ const legacyRedirects = {
     'category-sistemas-do-servidor.html': 'index.html',
     'category-guias-e-utilidades.html': 'comandos-do-servidor.html',
     'category-scripts-zerobot.html': 'fabio-rockeiro-scripts.html',
-    'spell-badge-upgrade.html': 'character-upgrades.html',
+    'spell-badge-upgrade.html': 'upgrade-potions.html',
 };
 
 if (legacyRedirects[currentPage]) {
