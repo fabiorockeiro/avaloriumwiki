@@ -101,12 +101,21 @@ window.AVALORIUM_WIKI = {
                     "keywords": "upgrade stones pedras chances sucesso level lvl 1 2 3 4 armas wand rod aprimorar +12"
                 },
                 {
+                    "url": "upgrade-potions.html",
+                    "title": "Upgrade Potions",
+                    "summary": "Upgrade Potions e Spell Badges",
+                    "description": "Upgrade Potions, Spell Badges e Golden Raid Tokens no NPC Avalorium Character Upgrade.",
+                    "image": "assets/media/character-upgrades/character-upgrades.gif",
+                    "keywords": "upgrade potions potion reflect cura fatal momentum ruse transcendence spell badge trinket badges golden raid token miniboss hunting task shop zahir 1500 task points 40kk safezone forja tier 10 npc avalorium character upgrade"
+                },
+                {
                     "url": "character-upgrades.html",
                     "title": "Character Upgrades",
-                    "summary": "Spell Badges e Upgrade Potions",
-                    "description": "Spell Badges, Upgrade Potions e Golden Raid Tokens no NPC Avalorium Character Upgrade.",
-                    "image": "assets/media/character-upgrades/character-upgrades.gif",
-                    "keywords": "character upgrades upgrade potions potion reflect cura fatal momentum ruse transcendence spell badge trinket badges golden raid token miniboss hunting task shop zahir 1500 task points 40kk safezone forja tier 10"
+                    "summary": "5 bônus permanentes de até +20%",
+                    "description": "Spell Heal, Potion Heal, Skill Gain, Exp Gain e Loot Gain: custos, chances, Upgrade Tokens, Upgrade Token Bag e simulador.",
+                    "image": "assets/media/character-upgrades/items/upgrade-character-badges.png",
+                    "keywords": "character upgrades upgrade !upgrade spell heal potion heal skill gain exp gain loot gain experiencia loot skills magic level upgrade token bag tokens troca 3:1 exalted core elemental core chance gold banco devolve divergence bau pacotes de apoio simulador badges",
+                    "badge": "novo"
                 },
                 {
                     "url": "dark-totem-daily.html",
